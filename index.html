@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEMPUR DIGITAL ARENA // Platform Interaktif GEMPUR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060a14;
+      --panel: rgba(12, 20, 36, 0.88);
+      --panel-2: rgba(18, 30, 52, 0.72);
+      --line: rgba(255, 255, 255, 0.13);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #4ade80;
+      --gold: #facc15;
+      --rose: #fb7185;
+      --ok: #22c55e;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 18%, rgba(250, 204, 21, 0.12), transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(74, 222, 128, 0.12), transparent 48%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', system-ui, sans-serif;
+      line-height: 1.5;
+    }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0.9rem 1rem 3rem; }
+
+    /* NAV */
+    .nav {
+      position: sticky; top: 0.6rem; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+      background: rgba(8, 14, 26, 0.84); backdrop-filter: blur(14px);
+      border: 1px solid var(--line); border-radius: 18px; padding: 0.6rem 0.9rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-style: italic;
+      letter-spacing: 0.1em; font-size: 0.98rem;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent), var(--green));
+      color: #05121d; font-style: normal; font-size: 0.7rem;
+      padding: 0.2rem 0.55rem; border-radius: 999px; letter-spacing: 0.08em;
+    }
+    .nav-links { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+    .nav-btn {
+      text-decoration: none; color: var(--text);
+      padding: 0.42rem 0.78rem; border-radius: 10px;
+      border: 1px solid transparent; font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; cursor: pointer;
+      background: transparent;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.1);
+    }
+
+    /* PLAYER BAR */
+    .player-bar {
+      margin-top: 0.85rem;
+      display: grid; grid-template-columns: 1fr auto auto; gap: 0.6rem; align-items: center;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 0.75rem 1rem;
+    }
+    .player-bar label {
+      display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--accent); font-weight: 800; margin-bottom: 0.2rem;
+    }
+    .alias-in {
+      width: 100%; background: rgba(255, 255, 255, 0.07); border: 1px solid var(--line);
+      border-radius: 10px; padding: 0.55rem 0.75rem; color: var(--text);
+      font-family: 'Chakra Petch', sans-serif; font-size: 0.92rem; letter-spacing: 0.06em;
+    }
+    .btn {
+      border: 1px solid var(--line); background: rgba(255, 255, 255, 0.07); color: var(--text);
+      border-radius: 11px; padding: 0.6rem 0.9rem; font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--green)); color: #05111a;
+      border: none; font-weight: 700;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #fb923c); color: #120c04;
+      border: none; font-weight: 700;
+    }
+
+    /* SECTIONS */
+    section.sec { margin-top: 1.5rem; }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
+    .kicker {
+      font-family: 'Chakra Petch', sans-serif; font-size: 0.74rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .sec-head h2 {
+      font-family: 'Chakra Petch', sans-serif; font-style: italic;
+      font-size: clamp(1.45rem, 3.2vw, 2.25rem); text-transform: uppercase; line-height: 1.05;
+    }
+    .sec-sub { color: var(--muted); font-size: 0.9rem; }
+
+    /* WELCOME BOARD */
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(14, 28, 52, 0.92), rgba(10, 18, 34, 0.94));
+      border: 1.5px solid rgba(56, 189, 248, 0.35); border-radius: 22px;
+      padding: 1.35rem 1.4rem; display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 1rem; align-items: center;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.45);
+    }
+    .hero-banner h1 {
+      font-family: 'Chakra Petch', sans-serif; font-style: italic; text-transform: uppercase;
+      font-size: clamp(1.45rem, 3vw, 2.2rem); line-height: 1.08; margin-bottom: 0.45rem;
+    }
+    .hero-banner h1 span { color: var(--green); }
+    .hero-banner p { color: #cbd5e1; font-size: 0.95rem; }
+    .pledge-box {
+      background: rgba(250, 204, 21, 0.08); border: 1px solid rgba(250, 204, 21, 0.32);
+      border-radius: 16px; padding: 0.95rem 1rem;
+    }
+    .pledge-box strong {
+      display: block; font-family: 'Chakra Petch', sans-serif; font-size: 0.82rem;
+      letter-spacing: 0.1em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.25rem;
+    }
+    .pledge-box span { font-size: 0.88rem; color: #e2e8f0; }
+
+    .misconduct-grid {
+      margin-top: 0.85rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 0.75rem;
+    }
+    .m-card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 1rem;
+      display: flex; flex-direction: column; gap: 0.35rem;
+    }
+    .m-tag {
+      font-family: 'Chakra Petch', sans-serif; font-size: 0.72rem; letter-spacing: 0.12em;
+      color: var(--rose); text-transform: uppercase;
+    }
+    .m-card h3 { font-family: 'Chakra Petch', sans-serif; font-size: 1.08rem; }
+    .m-card p { font-size: 0.86rem; color: #cbd5e1; }
+    .m-ex {
+      margin-top: auto; padding-top: 0.45rem; border-top: 1px dashed rgba(255, 255, 255, 0.12);
+      font-size: 0.8rem; color: var(--muted);
+    }
+
+    .fact-bar {
+      margin-top: 0.85rem;
+      background: var(--panel-2); border: 1px solid var(--line); border-radius: 16px;
+      padding: 0.85rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+    }
+    .fact-copy { display: flex; align-items: center; gap: 0.65rem; flex: 1; min-width: 220px; }
+    .fact-pill {
+      background: var(--accent); color: #05121d; font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 999px; white-space: nowrap;
+    }
+    #factText { font-size: 0.92rem; color: #f1f5f9; }
+
+    /* GAME ZONE */
+    .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 0.95rem; }
+    .g-card {
+      background: var(--panel); border: 1.5px solid var(--line); border-radius: 22px;
+      padding: 1.15rem; display: flex; flex-direction: column; gap: 0.7rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+    }
+    .g-card:hover { border-color: var(--c); transform: translateY(-2px); transition: 0.16s ease; }
+    .g-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .g-num {
+      font-family: 'Chakra Petch', sans-serif; font-size: 0.74rem; letter-spacing: 0.14em;
+      color: var(--c); background: color-mix(in srgb, var(--c) 15%, transparent);
+      border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); padding: 0.22rem 0.6rem; border-radius: 999px;
+    }
+    .g-logo {
+      width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+      font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 1.15rem;
+      background: color-mix(in srgb, var(--c) 20%, #0b1322); border: 1.5px solid var(--c); color: var(--c);
+    }
+    .g-card h3 { font-family: 'Chakra Petch', sans-serif; font-style: italic; font-size: 1.35rem; text-transform: uppercase; }
+    .g-desc { font-size: 0.89rem; color: #cbd5e1; }
+    .g-ctrl {
+      background: rgba(255, 255, 255, 0.05); border-radius: 12px; padding: 0.65rem 0.75rem;
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .g-ctrl strong { color: var(--text); }
+    .g-actions { margin-top: auto; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .concept-note { margin-top: 0.65rem; font-size: 0.78rem; color: var(--muted); font-style: italic; }
+
+    /* HALL OF FAME */
+    .hof-tabs { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
+    .hof-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 0.9rem; }
+    .hof-card {
+      background: var(--panel); border: 1.5px solid var(--line); border-radius: 20px; padding: 1.1rem;
+    }
+    .hof-card h3 {
+      font-family: 'Chakra Petch', sans-serif; font-size: 1rem; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.7rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 0.55rem 0.45rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .champ-list { display: grid; gap: 0.55rem; }
+    .champ-item {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 13px; padding: 0.7rem 0.85rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+    }
+    .champ-item strong { font-family: 'Chakra Petch', sans-serif; font-size: 0.92rem; }
+    .champ-item span { font-size: 0.84rem; color: var(--accent); font-weight: 700; }
+
+    .ach-grid {
+      margin-top: 0.9rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 0.7rem;
+    }
+    .ach-card {
+      background: var(--panel); border: 1.5px solid var(--line); border-radius: 16px; padding: 0.9rem;
+      display: flex; flex-direction: column; gap: 0.25rem;
+    }
+    .ach-card.unlocked { border-color: var(--ok); background: linear-gradient(160deg, rgba(34, 197, 94, 0.14), rgba(12, 20, 36, 0.92)); }
+    .ach-status { font-family: 'Chakra Petch', sans-serif; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--muted); }
+    .ach-card.unlocked .ach-status { color: #86efac; }
+    .ach-card h4 { font-family: 'Chakra Petch', sans-serif; font-size: 1rem; }
+    .ach-card p { font-size: 0.82rem; color: var(--muted); }
+
+    /* PLAY MODAL */
+    .modal {
+      position: fixed; inset: 0; z-index: 60; background: rgba(4, 8, 16, 0.9);
+      backdrop-filter: blur(8px); display: none; flex-direction: column; padding: 0.75rem; gap: 0.55rem;
+    }
+    .modal.show { display: flex; }
+    .modal-bar {
+      max-width: 1200px; width: 100%; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 0.55rem 0.85rem;
+    }
+    .modal-frame-wrap {
+      position: relative; max-width: 1200px; width: 100%; margin: 0 auto; flex: 1; min-height: 0;
+      border-radius: 18px; overflow: hidden; border: 1.5px solid var(--accent); background: #070d18;
+    }
+    #gameFrame { width: 100%; height: 100%; border: 0; display: block; }
+    .toast {
+      position: fixed; right: 1rem; bottom: 1rem; z-index: 80;
+      background: #0f1f36; border: 1.5px solid var(--accent); color: var(--text);
+      padding: 0.7rem 1rem; border-radius: 12px; font-size: 0.86rem; font-weight: 600;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5); opacity: 0; transform: translateY(12px);
+      transition: 0.2s ease; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      .hero-banner, .hof-grid, .player-bar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">
+        <span>GEMPUR DIGITAL ARENA</span>
+        <span class="brand-badge">PLATFORM GEMPUR</span>
+      </div>
+      <div class="nav-links">
+        <a class="nav-btn active" href="#welcome">Welcome Board</a>
+        <a class="nav-btn" href="#games">Game Zone</a>
+        <a class="nav-btn" href="#hof">Hall of Fame</a>
+      </div>
+    </nav>
+
+    <div class="player-bar">
+      <div>
+        <label for="aliasInput">Nama Samaran / No. Pemain (Privasi Terjaga)</label>
+        <input class="alias-in" id="aliasInput" maxlength="20" placeholder="Contoh: P-01 atau HelangBiru" />
+      </div>
+      <button class="btn btn-primary" id="saveAliasBtn" type="button">Simpan ID</button>
+      <button class="btn btn-gold" id="demoScoreBtn" type="button">+ Demo Rekod</button>
+    </div>
+
+    <!-- 1. WELCOME BOARD -->
+    <section class="sec" id="welcome">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">01 · Kesedaran &amp; Pendidikan</div>
+          <h2>Welcome Board – Know Before You Play</h2>
+        </div>
+        <div class="sec-sub">Kenali risiko &amp; etika sebelum masuk ke arena.</div>
+      </div>
+
+      <div class="hero-banner">
+        <div>
+          <h1>Jangan Jadi Sebahagian Daripada Masalah. <span>Jadilah Sebahagian Daripada Penyelesaian.</span></h1>
+          <p>Platform interaktif ini menggabungkan cabaran arked dengan kesedaran integriti di sekolah. Gunakan nama samaran atau nombor pemain sahaja supaya maklumat peribadi kekal terlindung.</p>
+        </div>
+        <div class="pledge-box">
+          <strong>Sebelum Bermain, Ingat!</strong>
+          <span>Bermain dengan jujur, jawab berdasarkan pengetahuan dan jadikan setiap cabaran sebagai peluang untuk belajar tentang integriti.</span>
+        </div>
+      </div>
+
+      <div class="misconduct-grid">
+        <article class="m-card">
+          <div class="m-tag">Kategori 01</div>
+          <h3>Mencuri</h3>
+          <p>Mengambil hak atau barang milik orang lain secara senyap tanpa kebenaran.</p>
+          <div class="m-ex">Situasi sekolah: Mengambil alat tulis rakan di atas meja tanpa izin.</div>
+        </article>
+        <article class="m-card">
+          <div class="m-tag">Kategori 02</div>
+          <h3>Merompak</h3>
+          <p>Mengambil harta orang lain secara paksa, ugutan atau kekerasan.</p>
+          <div class="m-ex">Situasi sekolah: Memeras ugut rakan untuk menyerahkan wang saku.</div>
+        </article>
+        <article class="m-card">
+          <div class="m-tag">Kategori 03</div>
+          <h3>Memecah Masuk</h3>
+          <p>Memasuki bangunan atau ruang berkunci dengan merosakkan kunci atau halangan.</p>
+          <div class="m-ex">Situasi sekolah: Mengumpil pintu bilik stor atau koperasi selepas waktu sekolah.</div>
+        </article>
+        <article class="m-card">
+          <div class="m-tag">Kategori 04</div>
+          <h3>Menceroboh Kawasan Larangan</h3>
+          <p>Berada di kawasan terhad tanpa kebenaran walaupun pintunya tidak berkunci.</p>
+          <div class="m-ex">Situasi sekolah: Masuk ke bilik server, makmal tertutup atau bumbung.</div>
+        </article>
+      </div>
+
+      <div class="fact-bar">
+        <div class="fact-copy">
+          <span class="fact-pill">TAHUKAH ANDA?</span>
+          <span id="factText">Mengambil barang rakan tanpa kebenaran tetap merupakan satu bentuk salah laku.</span>
+        </div>
+        <button class="btn" id="nextFactBtn" type="button">Fakta Seterusnya →</button>
+      </div>
+    </section>
+
+    <!-- 2. GAME ZONE -->
+    <section class="sec" id="games">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">02 · Permainan Digital</div>
+          <h2>Game Zone – Choose Your Challenge</h2>
+        </div>
+        <div class="sec-sub">Pilih permainan dan buktikan kemampuan anda!</div>
+      </div>
+
+      <div class="game-grid">
+        <article class="g-card" style="--c:#38bdf8;">
+          <div class="g-top">
+            <span class="g-num">GAME 01</span>
+            <div class="g-logo">SD</div>
+          </div>
+          <h3>SHINOBI DUEL</h3>
+          <p class="g-desc">Cabaran duel untuk menguji kecekapan, refleks dan pengetahuan integriti (3 nyawa).</p>
+          <div class="g-ctrl"><strong>Kawalan:</strong> WASD + F/G/H/R (P1) · Arrows + J/K/L/; (P2) · Sentuh</div>
+          <div class="g-actions">
+            <button class="btn btn-primary" data-launch="duel" type="button">START GAME</button>
+            <a class="btn" href="./duel/index.html" target="_blank" rel="noopener">Tab Baru</a>
+          </div>
+        </article>
+
+        <article class="g-card" style="--c:#fb7185;">
+          <div class="g-top">
+            <span class="g-num">GAME 02</span>
+            <div class="g-logo">GS</div>
+          </div>
+          <h3>GEMPUR SUMMIT</h3>
+          <p class="g-desc">Cabaran menuju puncak melalui pelbagai halangan, blok POW dan soalan integriti.</p>
+          <div class="g-ctrl"><strong>Kawalan:</strong> A/D atau ←/→ bergerak · Space/W/↑ lompat · Sentuh</div>
+          <div class="g-actions">
+            <button class="btn btn-primary" data-launch="summit" type="button">START GAME</button>
+            <a class="btn" href="./summit/index.html" target="_blank" rel="noopener">Tab Baru</a>
+          </div>
+        </article>
+
+        <article class="g-card" style="--c:#4ade80;">
+          <div class="g-top">
+            <span class="g-num">GAME 03</span>
+            <div class="g-logo">SN</div>
+          </div>
+          <h3>GEMPUR SNAKE</h3>
+          <p class="g-desc">Permainan ular gaya retro Nokia dengan orb kecil, Bintang Besar (★) dan kuiz tanpa had.</p>
+          <div class="g-ctrl"><strong>Kawalan:</strong> WASD / Arrow Keys · Swipe / D-Pad sentuh</div>
+          <div class="g-actions">
+            <button class="btn btn-primary" data-launch="snake" type="button">START GAME</button>
+            <a class="btn" href="./snake/index.html" target="_blank" rel="noopener">Tab Baru</a>
+          </div>
+        </article>
+      </div>
+      <div class="concept-note">
+        Nota: Ikon/kad di atas ialah rujukan antara muka konsep arena; buka permainan penuh melalui butang START GAME (pastikan fail berada di <code>./duel/index.html</code>, <code>./summit/index.html</code>, dan <code>./snake/index.html</code>).
+      </div>
+    </section>
+
+    <!-- 3. HALL OF FAME -->
+    <section class="sec" id="hof">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">03 · Motivasi &amp; Persaingan Sihat</div>
+          <h2>Hall of Fame – Who Will Be The Champion?</h2>
+        </div>
+        <button class="btn" id="resetHofBtn" type="button">Reset Rekod Lokal</button>
+      </div>
+
+      <div class="hof-tabs" id="hofTabs">
+        <button class="btn btn-primary" data-filter="all" type="button">Semua Game</button>
+        <button class="btn" data-filter="duel" type="button">SHINOBI DUEL</button>
+        <button class="btn" data-filter="summit" type="button">GEMPUR SUMMIT</button>
+        <button class="btn" data-filter="snake" type="button">GEMPUR SNAKE</button>
+      </div>
+
+      <div class="hof-grid">
+        <div class="hof-card">
+          <h3>A. Top Players</h3>
+          <table>
+            <thead>
+              <tr><th>#</th><th>Pemain</th><th>Game</th><th>Markah</th></tr>
+            </thead>
+            <tbody id="topBody"></tbody>
+          </table>
+        </div>
+
+        <div class="hof-card">
+          <h3>B. Game Champions</h3>
+          <div class="champ-list" id="champList"></div>
+        </div>
+      </div>
+
+      <div class="hof-card" style="margin-top:0.9rem;">
+        <h3>C. GEMPUR Achievements</h3>
+        <div class="ach-grid" id="achGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- GAME MODAL -->
+  <div class="modal" id="gameModal">
+    <div class="modal-bar">
+      <strong id="modalTitle" style="font-family:'Chakra Petch',sans-serif;color:var(--accent);">MEMUATKAN...</strong>
+      <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
+        <span style="font-size:0.8rem;color:var(--muted);" id="modalAliasNote"></span>
+        <a class="btn" id="modalExtLink" href="#" target="_blank" rel="noopener">Buka Tab Baru</a>
+        <button class="btn" id="closeModalBtn" type="button">Tutup Arena</button>
+      </div>
+    </div>
+    <div class="modal-frame-wrap">
+      <iframe id="gameFrame" title="Permainan GEMPUR"></iframe>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const HOF_KEY = 'gempur_arena_hof_v1';
+    const ALIAS_KEY = 'gempur_arena_alias_v1';
+    const GAME_META = {
+      duel:   { name: 'SHINOBI DUEL',   path: './duel/index.html',   champLabel: 'Shinobi Duel Champion' },
+      summit: { name: 'GEMPUR SUMMIT', path: './summit/index.html', champLabel: 'GEMPUR Summit Champion' },
+      snake:  { name: 'GEMPUR SNAKE',  path: './snake/index.html',  champLabel: 'GEMPUR Snake Champion' }
+    };
+
+    const FACTS = [
+      'Mengambil barang rakan tanpa kebenaran tetap merupakan satu bentuk salah laku.',
+      'Kawasan yang tidak berkunci tidak bermaksud semua orang boleh memasukinya.',
+      'Melaporkan kejadian mencurigakan boleh membantu mencegah kejadian lebih serius.',
+      'Menjaga harta benda sekolah dan melaporkan kerosakan menunjukkan sikap amanah.'
+    ];
+
+    const ACHIEVEMENTS = [
+      { id: 'first',   title: 'First Challenger',   req: 'Menyelesaikan game pertama',                check: d => new Set(d.entries.map(e => e.game)).size >= 1 },
+      { id: 'rising',  title: 'Rising Player',     req: 'Menyelesaikan dua game',                   check: d => new Set(d.entries.map(e => e.game)).size >= 2 },
+      { id: 'champ',   title: 'GEMPUR Champion',   req: 'Menyelesaikan ketiga-tiga game',           check: d => new Set(d.entries.map(e => e.game)).size >= 3 },
+      { id: 'star',    title: 'Integrity Star',    req: 'Memperoleh markah penuh dalam pengetahuan', check: d => d.entries.some(e => e.perfectQuiz === true) }
+    ];
+
+    let state = loadHof();
+    let activeFilter = 'all';
+    let factIdx = 0;
+
+    function loadHof() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(HOF_KEY) || 'null');
+        if (raw && Array.isArray(raw.entries)) return raw;
+      } catch (e) {}
+      return { entries: [] };
+    }
+    function saveHof() { localStorage.setItem(HOF_KEY, JSON.stringify(state)); }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function getAlias() {
+      return (localStorage.getItem(ALIAS_KEY) || '').trim() || 'P-01';
+    }
+
+    // Shared API for games (via postMessage or localStorage)
+    function recordGameScore({ game, alias, score, perfectQuiz = false }) {
+      if (!GAME_META[game]) return;
+      const cleanAlias = (alias || getAlias()).trim().slice(0, 20) || 'P-01';
+      state.entries.push({
+        id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        game,
+        alias: cleanAlias,
+        score: Math.max(0, Number(score) || 0),
+        perfectQuiz: Boolean(perfectQuiz),
+        ts: Date.now()
+      });
+      state.entries.sort((a, b) => b.score - a.score);
+      state.entries = state.entries.slice(0, 60);
+      saveHof();
+      renderHof();
+      showToast(`Rekod ${cleanAlias} (${GAME_META[game].name}: ${score}) disimpan!`);
+    }
+
+    window.addEventListener('message', ev => {
+      const data = ev.data;
+      if (!data || data.type !== 'GEMPUR_SCORE') return;
+      recordGameScore(data);
+    });
+
+    function renderHof() {
+      const filtered = activeFilter === 'all'
+        ? state.entries
+        : state.entries.filter(e => e.game === activeFilter);
+
+      const topBody = document.getElementById('topBody');
+      const topRows = filtered.slice(0, 10);
+      if (!topRows.length) {
+        topBody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">Belum ada rekod. Main game atau tekan + Demo Rekod.</td></tr>';
+      } else {
+        topBody.innerHTML = topRows.map((r, i) => `
+          <tr>
+            <td>${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</td>
+            <td><strong>${escapeHtml(r.alias)}</strong></td>
+            <td>${GAME_META[r.game]?.name || r.game}</td>
+            <td style="color:var(--gold);font-weight:700;">${r.score}</td>
+          </tr>
+        `).join('');
+      }
+
+      const champList = document.getElementById('champList');
+      champList.innerHTML = Object.entries(GAME_META).map(([key, meta]) => {
+        const best = state.entries.filter(e => e.game === key).sort((a, b) => b.score - a.score)[0];
+        return `
+          <div class="champ-item">
+            <div>
+              <strong>${meta.champLabel}</strong>
+              <div style="font-size:0.78rem;color:var(--muted);">${best ? escapeHtml(best.alias) : 'Belum ada juara'}</div>
+            </div>
+            <span>${best ? best.score + ' pts' : '—'}</span>
+          </div>
+        `;
+      }).join('');
+
+      const achGrid = document.getElementById('achGrid');
+      achGrid.innerHTML = ACHIEVEMENTS.map(a => {
+        const ok = a.check(state);
+        return `
+          <div class="ach-card ${ok ? 'unlocked' : ''}">
+            <div class="ach-status">${ok ? '★ DIPEROLEHI' : 'TERKUNCI'}</div>
+            <h4>${a.title}</h4>
+            <p>${a.req}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    // UI wiring
+    const aliasInput = document.getElementById('aliasInput');
+    aliasInput.value = localStorage.getItem(ALIAS_KEY) || '';
+    document.getElementById('saveAliasBtn').onclick = () => {
+      const val = aliasInput.value.trim() || 'P-01';
+      localStorage.setItem(ALIAS_KEY, val);
+      aliasInput.value = val;
+      showToast(`ID Pemain disimpan: ${val}`);
+    };
+
+    document.getElementById('demoScoreBtn').onclick = () => {
+      const games = ['duel', 'summit', 'snake'];
+      const g = games[Math.floor(Math.random() * games.length)];
+      const sc = 120 + Math.floor(Math.random() * 380);
+      recordGameScore({ game: g, alias: getAlias(), score: sc, perfectQuiz: Math.random() > 0.55 });
+    };
+
+    document.getElementById('nextFactBtn').onclick = () => {
+      factIdx = (factIdx + 1) % FACTS.length;
+      document.getElementById('factText').textContent = FACTS[factIdx];
+    };
+
+    document.querySelectorAll('#hofTabs .btn').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('#hofTabs .btn').forEach(x => x.classList.remove('btn-primary'));
+        b.classList.add('btn-primary');
+        activeFilter = b.dataset.filter;
+        renderHof();
+      };
+    });
+
+    document.getElementById('resetHofBtn').onclick = () => {
+      state.entries = [];
+      saveHof();
+      renderHof();
+      showToast('Rekod lokal Hall of Fame telah direset.');
+    };
+
+    // Modal launch
+    const modal = document.getElementById('gameModal');
+    const frame = document.getElementById('gameFrame');
+    document.querySelectorAll('[data-launch]').forEach(btn => {
+      btn.onclick = () => {
+        const key = btn.dataset.launch;
+        const meta = GAME_META[key];
+        document.getElementById('modalTitle').textContent = meta.name;
+        document.getElementById('modalAliasNote').textContent = `Pemain: ${getAlias()}`;
+        document.getElementById('modalExtLink').href = meta.path;
+        frame.src = meta.path;
+        modal.classList.add('show');
+      };
+    });
+    document.getElementById('closeModalBtn').onclick = () => {
+      modal.classList.remove('show');
+      frame.src = 'about:blank';
+    };
+
+    renderHof();
+  </script>
+</body>
+</html>
