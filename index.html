@@ -65,15 +65,16 @@
     }
     .brand-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.05em; color: var(--yellow); line-height: 1; }
     .brand-sub { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
-    .nav-links { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-    .nav-a {
-      text-decoration: none; color: #fff;
+    .nav-links { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+    .nav-a, .nav-fs-btn {
+      text-decoration: none; color: #fff; background: transparent;
       padding: 0.45rem 0.9rem; border-radius: 10px;
-      border: 1.5px solid rgba(255,255,255,0.2);
+      border: 1.5px solid rgba(255,255,255,0.22);
       font-family: 'Chakra Petch', sans-serif; font-size: 0.78rem; font-weight: 700;
-      transition: all 0.2s ease;
+      cursor: pointer; transition: all 0.2s ease;
     }
-    .nav-a:hover {
+    .nav-fs-btn { border-color: var(--yellow); color: var(--yellow); }
+    .nav-a:hover, .nav-fs-btn:hover {
       background: var(--yellow); color: var(--black); border-color: var(--yellow);
       box-shadow: 0 0 18px var(--yellow-glow); transform: translateY(-1px);
     }
@@ -207,9 +208,9 @@
       background: var(--black);
       color: var(--yellow);
       border-radius: 12px;
-      padding: 0.7rem 1.15rem;
+      padding: 0.65rem 1.05rem;
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
@@ -304,7 +305,7 @@
       box-shadow: 0 10px 26px rgba(0,0,0,0.28);
     }
 
-    /* GAME ZONE WITH PREVIEW IMAGES */
+    /* GAME ZONE WITH PREVIEW IMAGES + SVG FALLBACK */
     .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.15rem; }
     .g-card {
       background: var(--black);
@@ -330,14 +331,22 @@
       border-bottom: 3px solid var(--yellow);
     }
     .g-thumb img {
+      position: absolute; inset: 0;
       width: 100%; height: 100%;
       object-fit: cover;
       display: block;
+      z-index: 2;
       transition: transform 0.35s ease;
+    }
+    .g-thumb svg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      display: block;
+      z-index: 1;
     }
     .g-card:hover .g-thumb img { transform: scale(1.06); }
     .g-badge {
-      position: absolute; top: 0.7rem; left: 0.7rem;
+      position: absolute; top: 0.7rem; left: 0.7rem; z-index: 3;
       background: var(--yellow); color: var(--black);
       font-family: 'Chakra Petch', sans-serif; font-size: 0.74rem; font-weight: 700;
       padding: 0.24rem 0.72rem; border-radius: 999px;
@@ -360,7 +369,7 @@
     }
     .g-actions { margin-top: auto; display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
-    /* BOOTH / BROSUR CTA WITH IMAGE */
+    /* BOOTH / BROSUR CTA WITH IMAGE + FALLBACK */
     .brochure-cta {
       background: linear-gradient(135deg, #141419 0%, #221f10 100%);
       border: 3px solid var(--yellow);
@@ -381,6 +390,7 @@
     }
     .brochure-cta p { color: #e4e4e7; font-size: 0.98rem; margin-top: 0.5rem; max-width: 58ch; }
     .brochure-img-wrap {
+      position: relative;
       border-radius: 18px;
       overflow: hidden;
       border: 3px solid var(--yellow);
@@ -389,9 +399,14 @@
       aspect-ratio: 16 / 9;
     }
     .brochure-img-wrap img {
+      position: absolute; inset: 0;
       width: 100%; height: 100%;
-      object-fit: cover; display: block;
+      object-fit: cover; display: block; z-index: 2;
       transition: transform 0.3s ease;
+    }
+    .brochure-img-wrap svg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; display: block; z-index: 1;
     }
     .brochure-img-wrap:hover img { transform: scale(1.04); }
 
@@ -407,7 +422,7 @@
 
     /* MODALS */
     .modal {
-      position: fixed; inset: 0; z-index: 60; background: rgba(5, 5, 8, 0.92);
+      position: fixed; inset: 0; z-index: 60; background: rgba(5, 5, 8, 0.94);
       backdrop-filter: blur(8px); display: none; flex-direction: column; padding: 0.75rem; gap: 0.55rem;
     }
     .modal.show { display: flex; }
@@ -421,6 +436,25 @@
       border-radius: 18px; overflow: hidden; border: 2px solid var(--yellow); background: #0a0a0c;
     }
     #gameFrame { width: 100%; height: 100%; border: 0; display: block; }
+
+    /* FULLSCREEN TANPA PANEL */
+    .modal.panel-hidden { padding: 0; gap: 0; background: #000; }
+    .modal.panel-hidden .modal-bar { display: none; }
+    .modal.panel-hidden .modal-body { max-width: 100%; border-radius: 0; border: 0; }
+    .exit-fs-float {
+      position: fixed; top: 0.75rem; right: 0.75rem; z-index: 80;
+      display: none;
+      background: rgba(9, 9, 11, 0.78);
+      color: var(--yellow);
+      border: 2px solid var(--yellow);
+      border-radius: 999px;
+      padding: 0.42rem 0.9rem;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal.panel-hidden .exit-fs-float { display: inline-flex; align-items: center; gap: 0.3rem; }
 
     .qr-card {
       margin: auto; width: 100%; max-width: 410px;
@@ -462,6 +496,7 @@
         <a class="nav-a" href="#games">Game Zone</a>
         <a class="nav-a" href="#brosur">Brosur</a>
         <a class="nav-a" href="#team">Kenali Kami</a>
+        <button class="nav-fs-btn" id="pageFsBtn" type="button">⛶ Skrin Penuh</button>
       </div>
     </nav>
 
@@ -572,13 +607,32 @@
       <div class="sec-band yellow">
         <div class="sec-head">
           <h2>Game <span>Zone</span></h2>
-          <div class="sec-sub">Pilih untuk main terus di PC atau imbas QR untuk telefon / tablet</div>
+          <div class="sec-sub">Pilih untuk main terus di PC (sokong skrin penuh) atau imbas QR untuk telefon / tablet</div>
         </div>
 
         <div class="game-grid">
+          <!-- GAME 1: SHINOBI DUEL -->
           <article class="g-card">
             <div class="g-thumb">
-              <img src="shinobi-duel.jpg" alt="Preview SHINOBI DUEL" onerror="this.style.opacity='0.15';" />
+              <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="sdBg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0b1224"/>
+                    <stop offset="100%" stop-color="#1e1b0a"/>
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="360" fill="url(#sdBg)"/>
+                <path d="M0 280 L640 220 L640 360 L0 360 Z" fill="rgba(253,224,30,0.08)"/>
+                <line x1="320" y1="0" x2="320" y2="360" stroke="#fde01e" stroke-width="4" stroke-dasharray="12 10" opacity="0.5"/>
+                <circle cx="320" cy="180" r="64" fill="none" stroke="#fde01e" stroke-width="6" opacity="0.65"/>
+                <text x="320" y="192" text-anchor="middle" fill="#fde01e" font-family="Bebas Neue, sans-serif" font-size="42" letter-spacing="4">VS</text>
+                <circle cx="170" cy="175" r="46" fill="#09090b" stroke="#fde01e" stroke-width="5"/>
+                <rect x="132" y="152" width="76" height="14" rx="7" fill="#fde01e"/>
+                <circle cx="470" cy="175" r="46" fill="#fde01e" stroke="#09090b" stroke-width="5"/>
+                <rect x="432" y="152" width="76" height="14" rx="7" fill="#09090b"/>
+                <text x="320" y="318" text-anchor="middle" fill="#ffffff" font-family="Chakra Petch, sans-serif" font-size="22" font-weight="700" letter-spacing="2">SHINOBI DUEL</text>
+              </svg>
+              <img src="shinobi-duel.jpg" alt="Preview SHINOBI DUEL" onerror="this.remove();" />
               <span class="g-badge">GAME 01 · DUEL &amp; KUIZ</span>
             </div>
             <div class="g-body">
@@ -587,15 +641,33 @@
               <div class="g-meta"><strong>PC:</strong> WASD / Arrows + butang aksi · <strong>Fon/Tablet:</strong> Sentuh</div>
               <div class="g-actions">
                 <button class="btn btn-yellow" data-play="duel" type="button">Main di PC</button>
-                <button class="btn btn-ghost-dark" data-qr="duel" type="button">QR Fon / Tablet</button>
+                <button class="btn btn-ghost-dark" data-play-fs="duel" type="button">⛶ Penuh</button>
+                <button class="btn btn-ghost-dark" data-qr="duel" type="button">QR</button>
                 <a class="btn btn-ghost-dark" href="https://gempurpilihidentiti.github.io/gempur-game/" target="_blank" rel="noopener">Tab Baru</a>
               </div>
             </div>
           </article>
 
+          <!-- GAME 2: GEMPUR SUMMIT -->
           <article class="g-card">
             <div class="g-thumb">
-              <img src="gempur-summit.jpg" alt="Preview GEMPUR SUMMIT" onerror="this.style.opacity='0.15';" />
+              <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="smBg" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0a1628"/>
+                    <stop offset="100%" stop-color="#1a1808"/>
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="360" fill="url(#smBg)"/>
+                <polygon points="100,320 320,70 540,320" fill="#1e293b" stroke="#fde01e" stroke-width="4"/>
+                <polygon points="262,136 320,70 378,136 340,152 320,130 300,152" fill="#fde01e"/>
+                <rect x="130" y="255" width="90" height="16" rx="6" fill="#fde01e"/>
+                <rect x="240" y="210" width="90" height="16" rx="6" fill="#fde01e"/>
+                <rect x="370" y="165" width="90" height="16" rx="6" fill="#fde01e"/>
+                <circle cx="320" cy="48" r="14" fill="#fde01e"/>
+                <text x="320" y="330" text-anchor="middle" fill="#ffffff" font-family="Chakra Petch, sans-serif" font-size="22" font-weight="700" letter-spacing="2">GEMPUR SUMMIT</text>
+              </svg>
+              <img src="gempur-summit.jpg" alt="Preview GEMPUR SUMMIT" onerror="this.remove();" />
               <span class="g-badge">GAME 02 · PLATFORMER</span>
             </div>
             <div class="g-body">
@@ -604,24 +676,41 @@
               <div class="g-meta"><strong>PC:</strong> A/D atau ←/→ + Space/W · <strong>Fon/Tablet:</strong> Sentuh</div>
               <div class="g-actions">
                 <button class="btn btn-yellow" data-play="summit" type="button">Main di PC</button>
-                <button class="btn btn-ghost-dark" data-qr="summit" type="button">QR Fon / Tablet</button>
+                <button class="btn btn-ghost-dark" data-play-fs="summit" type="button">⛶ Penuh</button>
+                <button class="btn btn-ghost-dark" data-qr="summit" type="button">QR</button>
                 <a class="btn btn-ghost-dark" href="https://gempurpilihidentiti.github.io/gempur-summit/" target="_blank" rel="noopener">Tab Baru</a>
               </div>
             </div>
           </article>
 
+          <!-- GAME 3: GEMPUR SNAKE -->
           <article class="g-card">
             <div class="g-thumb">
-              <img src="gempur-snake.jpg" alt="Preview GEMPUR SNAKE" onerror="this.style.opacity='0.15';" />
+              <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+                <rect width="640" height="360" fill="#050a14"/>
+                <g stroke="rgba(74,222,128,0.16)" stroke-width="1">
+                  <line x1="0" y1="60" x2="640" y2="60"/><line x1="0" y1="120" x2="640" y2="120"/>
+                  <line x1="0" y1="180" x2="640" y2="180"/><line x1="0" y1="240" x2="640" y2="240"/>
+                  <line x1="128" y1="0" x2="128" y2="360"/><line x1="256" y1="0" x2="256" y2="360"/>
+                  <line x1="384" y1="0" x2="384" y2="360"/><line x1="512" y1="0" x2="512" y2="360"/>
+                </g>
+                <path d="M100 220 H260 V140 H410 V190" fill="none" stroke="#4ade80" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="410" cy="190" r="18" fill="#fde01e"/>
+                <circle cx="515" cy="145" r="22" fill="#fde01e"/>
+                <text x="515" y="153" text-anchor="middle" fill="#09090b" font-size="24" font-weight="900">★</text>
+                <text x="320" y="320" text-anchor="middle" fill="#ffffff" font-family="Chakra Petch, sans-serif" font-size="22" font-weight="700" letter-spacing="2">GEMPUR SNAKE</text>
+              </svg>
+              <img src="gempur-snake.jpg" alt="Preview GEMPUR SNAKE" onerror="this.remove();" />
               <span class="g-badge">GAME 03 · RETRO NOKIA</span>
             </div>
             <div class="g-body">
               <h3>GEMPUR SNAKE</h3>
               <p class="g-desc">Ular klasik gaya Nokia dengan orb kecil, Bintang Besar (★) dan kuiz tanpa had.</p>
-              <div class="g-meta"><strong>PC:</strong> WASD / Arrows · <strong>Fon/Tablet:</strong> Swipe / D-Pad</div>
+              <div class="g-meta"><strong>PC:</strong> WASD / Arrows · <strong>Console:</strong> Y/B/A/X · <strong>Fon:</strong> Swipe</div>
               <div class="g-actions">
                 <button class="btn btn-yellow" data-play="snake" type="button">Main di PC</button>
-                <button class="btn btn-ghost-dark" data-qr="snake" type="button">QR Fon / Tablet</button>
+                <button class="btn btn-ghost-dark" data-play-fs="snake" type="button">⛶ Penuh</button>
+                <button class="btn btn-ghost-dark" data-qr="snake" type="button">QR</button>
                 <a class="btn btn-ghost-dark" href="https://gempurpilihidentiti.github.io/gempur-snake/" target="_blank" rel="noopener">Tab Baru</a>
               </div>
             </div>
@@ -644,7 +733,24 @@
           </p>
         </div>
         <div class="brochure-img-wrap">
-          <img src="gempur-brochure.jpg" alt="Brosur GEMPUR di Booth Pameran" />
+          <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="360" fill="#121217"/>
+            <g transform="translate(115, 48)">
+              <rect x="0" y="12" width="130" height="240" rx="8" fill="#fde01e" stroke="#09090b" stroke-width="5"/>
+              <rect x="140" y="0" width="130" height="252" rx="8" fill="#18181b" stroke="#fde01e" stroke-width="5"/>
+              <rect x="280" y="12" width="130" height="240" rx="8" fill="#fde01e" stroke="#09090b" stroke-width="5"/>
+              <text x="65" y="110" text-anchor="middle" fill="#09090b" font-family="Bebas Neue, sans-serif" font-size="30">GEMPUR</text>
+              <text x="65" y="138" text-anchor="middle" fill="#09090b" font-family="Outfit, sans-serif" font-size="13" font-weight="800">PILIH INTEGRITI</text>
+              <text x="205" y="75" text-anchor="middle" fill="#fde01e" font-family="Bebas Neue, sans-serif" font-size="24">4 FOKUS</text>
+              <rect x="160" y="96" width="90" height="16" rx="4" fill="#fde01e"/>
+              <rect x="160" y="124" width="90" height="16" rx="4" fill="#fde01e"/>
+              <rect x="160" y="152" width="90" height="16" rx="4" fill="#fde01e"/>
+              <rect x="160" y="180" width="90" height="16" rx="4" fill="#fde01e"/>
+              <text x="345" y="110" text-anchor="middle" fill="#09090b" font-family="Bebas Neue, sans-serif" font-size="26">BROSUR</text>
+              <text x="345" y="136" text-anchor="middle" fill="#09090b" font-family="Outfit, sans-serif" font-size="12" font-weight="800">BOOTH PAMERAN</text>
+            </g>
+          </svg>
+          <img src="gempur-brochure.jpg" alt="Brosur GEMPUR di Booth Pameran" onerror="this.remove();" />
         </div>
       </div>
     </section>
@@ -673,14 +779,16 @@
     <div class="modal-bar">
       <strong id="playTitle" style="font-family:'Chakra Petch',sans-serif;color:var(--yellow);">GAME</strong>
       <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+        <button class="btn btn-yellow" id="togglePanelFsBtn" type="button">⛶ Skrin Penuh (Tanpa Panel)</button>
         <button class="btn btn-ghost-dark" id="playQrBtn" type="button">QR Fon / Tablet</button>
-        <a class="btn btn-yellow" id="playExtBtn" href="#" target="_blank" rel="noopener">Buka Tab Baru</a>
+        <a class="btn btn-ghost-dark" id="playExtBtn" href="#" target="_blank" rel="noopener">Tab Baru</a>
         <button class="btn btn-ghost-dark" id="closePlayBtn" type="button">Tutup</button>
       </div>
     </div>
     <div class="modal-body">
       <iframe id="gameFrame" title="Permainan GEMPUR" allow="fullscreen"></iframe>
     </div>
+    <button class="exit-fs-float" id="exitPanelFsBtn" type="button">✕ Keluar Skrin Penuh</button>
   </div>
 
   <!-- QR MODAL -->
@@ -717,7 +825,7 @@
     const gameFrame = document.getElementById('gameFrame');
     let currentGame = 'snake';
 
-    function openGame(key) {
+    function openGame(key, autoFs = false) {
       const g = GAMES[key];
       if (!g) return;
       currentGame = key;
@@ -725,15 +833,54 @@
       document.getElementById('playExtBtn').href = g.url;
       gameFrame.src = g.url;
       playModal.classList.add('show');
+      if (autoFs) enterPanelFullscreen();
+    }
+
+    function enterPanelFullscreen() {
+      playModal.classList.add('panel-hidden');
+      if (playModal.requestFullscreen && !document.fullscreenElement) {
+        playModal.requestFullscreen().catch(() => {});
+      }
+    }
+
+    function exitPanelFullscreen() {
+      playModal.classList.remove('panel-hidden');
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
     }
 
     document.querySelectorAll('[data-play]').forEach(b => {
-      b.onclick = () => openGame(b.dataset.play);
+      b.onclick = () => openGame(b.dataset.play, false);
     });
+    document.querySelectorAll('[data-play-fs]').forEach(b => {
+      b.onclick = () => openGame(b.dataset.playFs, true);
+    });
+
+    document.getElementById('togglePanelFsBtn').onclick = enterPanelFullscreen;
+    document.getElementById('exitPanelFsBtn').onclick = exitPanelFullscreen;
+
     document.getElementById('closePlayBtn').onclick = () => {
+      exitPanelFullscreen();
       playModal.classList.remove('show');
       gameFrame.src = 'about:blank';
     };
+
+    // Fullscreen untuk keseluruhan laman web
+    const pageFsBtn = document.getElementById('pageFsBtn');
+    pageFsBtn.onclick = () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    };
+    document.addEventListener('fullscreenchange', () => {
+      pageFsBtn.textContent = document.fullscreenElement ? '✕ Keluar Penuh' : '⛶ Skrin Penuh';
+      if (!document.fullscreenElement && playModal.classList.contains('panel-hidden')) {
+        playModal.classList.remove('panel-hidden');
+      }
+    });
 
     const qrModal = document.getElementById('qrModal');
     let activeQrUrl = '';
