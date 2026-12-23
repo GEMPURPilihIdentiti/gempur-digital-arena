@@ -3,46 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GEMPUR DIGITAL ARENA // Pilih Integriti</title>
+  <title>GEMPUR: Pilih Integriti // Portal & Game Zone</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:wght@600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0d12;
-      --surface: #141821;
-      --surface-2: #1c2230;
-      --yellow: #facc15;
-      --amber: #f59e0b;
+      --yellow: #fde01e;
+      --yellow-deep: #f5c400;
+      --black: #0a0a0c;
+      --card: #121216;
+      --card-2: #1b1b22;
       --ink: #f8fafc;
-      --muted: #cbd5e1;
-      --line: rgba(250, 204, 21, 0.24);
+      --muted: #d4d4d8;
+      --line: rgba(10, 10, 12, 0.22);
       --danger: #ef4444;
-      --ok: #22c55e;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(250, 204, 21, 0.16), transparent 40%),
-        radial-gradient(circle at 88% 15%, rgba(245, 158, 11, 0.12), transparent 42%),
-        var(--bg);
       color: var(--ink);
       font-family: 'Outfit', system-ui, sans-serif;
       line-height: 1.5;
+      background-color: var(--yellow);
+      background-image:
+        radial-gradient(rgba(10, 10, 12, 0.14) 1.2px, transparent 1.2px),
+        linear-gradient(180deg, #ffe524 0%, #f5c400 52%, #111114 52.1%, #09090b 100%);
+      background-size: 10px 10px, 100% 100%;
     }
 
     .hazard-strip {
-      height: 12px;
+      height: 14px;
       background: repeating-linear-gradient(
         -45deg,
         var(--yellow) 0px,
-        var(--yellow) 14px,
-        #0b0d12 14px,
-        #0b0d12 28px
+        var(--yellow) 16px,
+        var(--black) 16px,
+        var(--black) 32px
       );
-      border-bottom: 1px solid rgba(0,0,0,0.5);
+      border-bottom: 2px solid var(--black);
     }
 
     .wrap { max-width: 1180px; margin: 0 auto; padding: 1rem 1rem 3.5rem; }
@@ -51,174 +51,305 @@
     .nav {
       position: sticky; top: 0.65rem; z-index: 30;
       display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
-      background: rgba(15, 19, 28, 0.9); backdrop-filter: blur(12px);
-      border: 1.5px solid var(--line); border-radius: 16px; padding: 0.65rem 1rem;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+      background: rgba(10, 10, 12, 0.94); backdrop-filter: blur(10px);
+      border: 2px solid var(--yellow); border-radius: 16px; padding: 0.62rem 1rem;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
     }
     .brand { display: flex; align-items: center; gap: 0.65rem; }
-    .shield {
+    .shield-mini {
       width: 38px; height: 38px; border-radius: 10px;
-      background: var(--yellow); color: #0b0d12;
+      background: var(--yellow); color: var(--black);
       display: grid; place-items: center;
-      font-family: 'Bebas Neue', sans-serif; font-size: 1.35rem; letter-spacing: 0.04em;
-      box-shadow: 0 0 0 3px rgba(250,204,21,0.22);
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem;
     }
-    .brand-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.45rem; letter-spacing: 0.06em; line-height: 1; color: var(--yellow); }
+    .brand-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.45rem; letter-spacing: 0.05em; color: var(--yellow); line-height: 1; }
     .brand-sub { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
     .nav-links { display: flex; gap: 0.4rem; flex-wrap: wrap; }
     .nav-a {
-      text-decoration: none; color: var(--ink);
-      padding: 0.45rem 0.85rem; border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.12);
+      text-decoration: none; color: #fff;
+      padding: 0.42rem 0.85rem; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
       font-family: 'Chakra Petch', sans-serif; font-size: 0.78rem; font-weight: 700;
     }
-    .nav-a:hover { border-color: var(--yellow); color: var(--yellow); }
+    .nav-a:hover { background: var(--yellow); color: var(--black); border-color: var(--yellow); }
 
-    /* HERO */
-    .hero {
+    /* HERO POSTER (Gaya Screenshot Utama + Bayangan Rakan Duta) */
+    .hero-poster {
       margin-top: 1rem;
-      display: grid; grid-template-columns: 1.3fr 0.85fr; gap: 1rem; align-items: stretch;
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 4px solid var(--black);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      background: var(--yellow);
     }
-    .hero-main {
-      background: linear-gradient(145deg, rgba(250,204,21,0.14), rgba(20,24,33,0.96) 45%);
-      border: 2px solid var(--yellow); border-radius: 24px; padding: 1.5rem;
-      position: relative; overflow: hidden;
+    .hero-left {
+      position: relative;
+      padding: 2.1rem 1.8rem 2rem;
+      color: var(--black);
+      background-image: radial-gradient(rgba(10, 10, 12, 0.16) 1.25px, transparent 1.25px);
+      background-size: 8px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      z-index: 2;
+    }
+    .shield-bg {
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      width: 310px; height: 340px;
+      opacity: 0.13;
+      pointer-events: none;
+      z-index: -1;
     }
     .tag-pill {
-      display: inline-block; background: var(--yellow); color: #0b0d12;
+      align-self: flex-start;
+      background: var(--black); color: var(--yellow);
       font-family: 'Chakra Petch', sans-serif; font-size: 0.74rem; font-weight: 700;
-      padding: 0.24rem 0.72rem; border-radius: 999px; letter-spacing: 0.08em; margin-bottom: 0.65rem;
+      letter-spacing: 0.08em; padding: 0.28rem 0.8rem; border-radius: 999px;
+      margin-bottom: 0.7rem;
     }
-    .hero-main h1 {
-      font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.6rem, 6vw, 4.4rem);
-      line-height: 0.96; letter-spacing: 0.03em; text-transform: uppercase;
+    .hero-title-main {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4.2rem, 9vw, 6.6rem);
+      line-height: 0.84;
+      color: #ffffff;
+      -webkit-text-stroke: 3.5px var(--black);
+      text-shadow: 5px 5px 0 var(--black);
+      letter-spacing: 0.03em;
     }
-    .hero-main h1 span { color: var(--yellow); }
-    .hero-main p { margin-top: 0.7rem; color: var(--muted); font-size: 0.98rem; max-width: 62ch; }
-    .hero-cta { margin-top: 1.1rem; display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .hero-title-sub {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.9rem, 4.2vw, 3rem);
+      line-height: 1.05;
+      color: var(--black);
+      margin-top: -0.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .hero-desc {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #18181b;
+      max-width: 48ch;
+      background: rgba(255, 255, 255, 0.55);
+      border-left: 5px solid var(--black);
+      padding: 0.65rem 0.85rem;
+      border-radius: 0 12px 12px 0;
+    }
+    .hero-cta { margin-top: 1.2rem; display: flex; gap: 0.6rem; flex-wrap: wrap; }
 
-    .hero-side { display: grid; gap: 0.8rem; }
-    .alert-card {
-      background: #12141c; border: 2px solid var(--yellow); border-radius: 20px; padding: 1.1rem;
+    /* HERO RIGHT: HAZARD TAPE + SILUET RAKAN DUTA GEMPUR */
+    .hero-right {
+      position: relative;
+      min-height: 360px;
+      background:
+        repeating-linear-gradient(
+          -18deg,
+          #fde01e 0px, #fde01e 34px,
+          #0c0c0f 34px, #0c0c0f 62px
+        );
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border-left: 4px solid var(--black);
     }
-    .alert-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--yellow); letter-spacing: 0.04em; }
-    .alert-card p { font-size: 0.88rem; color: var(--muted); margin-top: 0.25rem; }
-    .t3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
-    .t3-box {
-      background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px;
-      padding: 0.75rem 0.6rem; text-align: center;
+    .hero-right::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.12) 48%, rgba(0,0,0,0.92) 100%);
+      pointer-events: none;
     }
-    .t3-box strong { display: block; font-family: 'Bebas Neue', sans-serif; font-size: 1.45rem; color: var(--yellow); letter-spacing: 0.05em; }
-    .t3-box span { font-size: 0.76rem; color: var(--muted); }
+    .hero-right-top {
+      position: relative; z-index: 2;
+      padding: 0.9rem 1rem 0;
+      text-align: center;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      color: #f4f4f5;
+      font-weight: 700;
+    }
+    .silhouettes-wrap {
+      position: relative; z-index: 2;
+      width: 100%;
+      margin-top: auto;
+      padding: 0 0.75rem;
+    }
+    .silhouettes-svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 -6px 18px rgba(0,0,0,0.6)); }
+    .hero-right-caption {
+      position: relative; z-index: 2;
+      background: var(--black);
+      color: #fff;
+      text-align: center;
+      padding: 0.65rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-top: 2px solid var(--yellow);
+    }
+
+    /* BUTTONS */
+    .btn {
+      border: 2px solid var(--black);
+      background: var(--black);
+      color: var(--yellow);
+      border-radius: 12px;
+      padding: 0.66rem 1.05rem;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      transition: transform 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-yellow { background: var(--yellow); color: var(--black); border-color: var(--black); }
+    .btn-ghost-dark { background: #1e1e26; color: #fff; border-color: rgba(255,255,255,0.22); }
+    .btn-ghost-dark:hover { border-color: var(--yellow); color: var(--yellow); }
 
     /* SECTIONS */
-    section.sec { margin-top: 2rem; }
-    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
-    .sec-head h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: 0.04em; line-height: 1; }
-    .sec-head h2 span { color: var(--yellow); }
-    .sec-sub { color: var(--muted); font-size: 0.9rem; }
+    section.sec { margin-top: 2.1rem; }
+    .sec-band {
+      background: var(--black);
+      color: var(--ink);
+      border: 3px solid var(--black);
+      border-radius: 24px;
+      padding: 1.4rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.38);
+    }
+    .sec-band.yellow {
+      background: var(--yellow);
+      color: var(--black);
+      background-image: radial-gradient(rgba(10, 10, 12, 0.12) 1.2px, transparent 1.2px);
+      background-size: 9px 9px;
+      border: 3px solid var(--black);
+    }
+    .sec-head { margin-bottom: 1rem; }
+    .sec-head h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.1rem, 4.2vw, 3rem);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+    .sec-band .sec-head h2 span { color: var(--yellow); }
+    .sec-band.yellow .sec-head h2 span { color: #fff; -webkit-text-stroke: 1.5px var(--black); }
+    .sec-sub { font-size: 0.96rem; font-weight: 700; margin-top: 0.25rem; }
+    .sec-band .sec-sub { color: var(--yellow); }
+    .sec-band.yellow .sec-sub { color: #18181b; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.85rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 0.9rem; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem; }
-    .card {
-      background: var(--surface); border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 20px; padding: 1.15rem;
-    }
-    .card h3 { font-family: 'Chakra Petch', sans-serif; font-size: 1.05rem; color: var(--yellow); margin-bottom: 0.35rem; }
-    .card p { font-size: 0.9rem; color: var(--muted); }
 
-    .val-card {
-      background: var(--yellow); color: #0b0d12; border-radius: 18px; padding: 1rem;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.32);
+    .info-card {
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid rgba(253, 224, 30, 0.35);
+      border-radius: 18px;
+      padding: 1.15rem;
     }
-    .val-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.04em; line-height: 1; }
-    .val-card p { font-size: 0.86rem; font-weight: 600; margin-top: 0.25rem; }
+    .info-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.55rem; color: var(--yellow); letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .info-card p { font-size: 0.92rem; color: #e4e4e7; }
+
+    .focus-card {
+      background: var(--yellow);
+      color: var(--black);
+      border-radius: 16px;
+      padding: 1rem;
+      border: 2px solid var(--black);
+    }
+    .focus-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.55rem; line-height: 1; letter-spacing: 0.04em; }
+    .focus-card p { font-size: 0.88rem; font-weight: 600; margin-top: 0.3rem; }
+
+    .slogan-bar {
+      margin-top: 1rem;
+      background: #fff;
+      color: var(--black);
+      border: 3px solid var(--black);
+      border-left: 10px solid var(--yellow);
+      border-radius: 14px;
+      padding: 0.9rem 1.1rem;
+      font-weight: 800;
+      font-size: 0.96rem;
+      text-align: center;
+    }
 
     /* GAME ZONE */
-    .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1rem; }
+    .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 1rem; }
     .g-card {
-      background: linear-gradient(180deg, #171c28, #11151f);
-      border: 1.5px solid rgba(250,204,21,0.35); border-radius: 22px; padding: 1.2rem;
-      display: flex; flex-direction: column; gap: 0.75rem;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.38);
+      background: var(--black);
+      color: #fff;
+      border: 3px solid var(--black);
+      border-radius: 22px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+      box-shadow: 7px 7px 0 rgba(10, 10, 12, 0.25);
     }
     .g-top { display: flex; justify-content: space-between; align-items: center; }
     .g-badge {
-      background: rgba(250,204,21,0.14); border: 1px solid var(--yellow); color: var(--yellow);
+      background: var(--yellow); color: var(--black);
       font-family: 'Chakra Petch', sans-serif; font-size: 0.72rem; font-weight: 700;
-      padding: 0.2rem 0.65rem; border-radius: 999px;
+      padding: 0.22rem 0.65rem; border-radius: 999px;
     }
-    .g-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.04em; line-height: 1; }
-    .g-desc { font-size: 0.9rem; color: var(--muted); }
+    .g-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--yellow); letter-spacing: 0.04em; line-height: 1; }
+    .g-desc { font-size: 0.9rem; color: #e4e4e7; }
     .g-meta {
-      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 12px; padding: 0.65rem 0.75rem; font-size: 0.82rem; color: var(--muted);
+      background: rgba(255,255,255,0.07);
+      border-radius: 12px; padding: 0.62rem 0.75rem;
+      font-size: 0.82rem; color: var(--muted);
     }
     .g-actions { margin-top: auto; display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
-    .btn {
-      border: 1.5px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06);
-      color: var(--ink); border-radius: 12px; padding: 0.62rem 0.9rem;
-      font-family: 'Chakra Petch', sans-serif; font-size: 0.78rem; font-weight: 700;
-      text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem;
-    }
-    .btn:hover { border-color: var(--yellow); color: var(--yellow); }
-    .btn-play { background: var(--yellow); color: #0b0d12; border-color: var(--yellow); }
-    .btn-play:hover { background: #fde047; color: #0b0d12; }
-
-    .path-box {
-      margin-top: 1rem; background: var(--surface); border: 1px dashed var(--line);
-      border-radius: 16px; padding: 0.9rem 1rem; display: flex; justify-content: space-between;
-      align-items: center; gap: 0.75rem; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted);
-    }
-    .path-box code { color: var(--yellow); }
-
     /* TEAM */
-    .team-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+    .team-list { display: flex; flex-wrap: wrap; gap: 0.55rem; }
     .team-chip {
-      background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px;
-      padding: 0.42rem 0.85rem; font-size: 0.85rem; font-weight: 600;
+      background: var(--yellow); color: var(--black);
+      border: 2px solid var(--black); border-radius: 999px;
+      padding: 0.45rem 0.95rem; font-size: 0.86rem; font-weight: 800;
     }
 
     /* MODALS */
     .modal {
-      position: fixed; inset: 0; z-index: 60; background: rgba(5, 7, 12, 0.92);
+      position: fixed; inset: 0; z-index: 60; background: rgba(5, 5, 8, 0.92);
       backdrop-filter: blur(8px); display: none; flex-direction: column; padding: 0.75rem; gap: 0.55rem;
     }
     .modal.show { display: flex; }
     .modal-bar {
       max-width: 1200px; width: 100%; margin: 0 auto;
       display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;
-      background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: 0.6rem 0.9rem;
+      background: #141419; border: 2px solid var(--yellow); border-radius: 14px; padding: 0.6rem 0.9rem;
     }
     .modal-body {
       position: relative; max-width: 1200px; width: 100%; margin: 0 auto; flex: 1; min-height: 0;
-      border-radius: 18px; overflow: hidden; border: 1.5px solid var(--yellow); background: #090c12;
+      border-radius: 18px; overflow: hidden; border: 2px solid var(--yellow); background: #0a0a0c;
     }
     #gameFrame { width: 100%; height: 100%; border: 0; display: block; }
-    .err-box {
-      display: none; position: absolute; inset: 0; padding: 1.5rem;
-      flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.7rem;
-      background: #0d1017;
-    }
-    .err-box.show { display: flex; }
-    .err-box h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--danger); }
-    .err-box p { max-width: 52ch; color: var(--muted); font-size: 0.92rem; }
 
     .qr-card {
-      margin: auto; width: 100%; max-width: 400px; background: var(--surface);
-      border: 2px solid var(--yellow); border-radius: 22px; padding: 1.35rem; text-align: center;
-      display: flex; flex-direction: column; gap: 0.7rem;
+      margin: auto; width: 100%; max-width: 410px;
+      background: var(--yellow); color: var(--black);
+      border: 4px solid var(--black); border-radius: 24px; padding: 1.4rem;
+      text-align: center; display: flex; flex-direction: column; gap: 0.75rem;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
     }
-    .qr-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; color: var(--yellow); }
+    .qr-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2.1rem; line-height: 1; }
     .qr-frame {
-      background: #fff; padding: 0.85rem; border-radius: 16px; width: 228px; height: 228px;
-      margin: 0 auto; display: grid; place-items: center;
+      background: #fff; padding: 0.85rem; border-radius: 18px; border: 3px solid var(--black);
+      width: 232px; height: 232px; margin: 0 auto; display: grid; place-items: center;
     }
-    .qr-url { font-size: 0.78rem; color: var(--muted); word-break: break-all; background: rgba(255,255,255,0.05); padding: 0.5rem; border-radius: 10px; }
+    .qr-url {
+      font-size: 0.78rem; color: var(--black); word-break: break-all; font-weight: 700;
+      background: rgba(255,255,255,0.75); padding: 0.55rem; border-radius: 10px; border: 1.5px solid var(--black);
+    }
 
     @media (max-width: 880px) {
-      .hero { grid-template-columns: 1fr; }
+      .hero-poster { grid-template-columns: 1fr; }
+      .hero-right { border-left: 0; border-top: 4px solid var(--black); min-height: 300px; }
     }
   </style>
 </head>
@@ -228,156 +359,177 @@
   <div class="wrap">
     <nav class="nav">
       <div class="brand">
-        <div class="shield">G</div>
+        <div class="shield-mini">G</div>
         <div>
-          <div class="brand-title">GEMPUR DIGITAL ARENA</div>
+          <div class="brand-title">GEMPUR: PILIH INTEGRITI</div>
           <div class="brand-sub">Gerakan Membina Pelajar Unggul &amp; Responsif</div>
         </div>
       </div>
       <div class="nav-links">
-        <a class="nav-a" href="#info">Tentang GEMPUR</a>
+        <a class="nav-a" href="#info">Apa Itu GEMPUR?</a>
         <a class="nav-a" href="#games">Game Zone</a>
         <a class="nav-a" href="#team">Kenali Kami</a>
       </div>
     </nav>
 
-    <!-- HERO -->
-    <header class="hero">
-      <div class="hero-main">
-        <div class="tag-pill">CEGAH SEBELUM TERLAMBAT · PILIH INTEGRITI</div>
-        <h1>Kenal. Faham. <span>Cegah.</span></h1>
-        <p>
-          Platform interaktif ini menggabungkan pendidikan keselamatan sekolah dengan permainan arked.
-          Pilih untuk bermain terus di <strong>PC</strong> atau imbas <strong>QR</strong> untuk main di <strong>telefon / tablet</strong>.
+    <!-- HERO POSTER -->
+    <header class="hero-poster">
+      <div class="hero-left">
+        <svg class="shield-bg" viewBox="0 0 100 112" fill="none" stroke="#0a0a0c" stroke-width="5">
+          <path d="M50 4 L92 20 V54 C92 80 73 98 50 108 C27 98 8 80 8 54 V20 Z"/>
+          <path d="M50 16 L80 28 V53 C80 72 66 86 50 95 C34 86 20 72 20 53 V28 Z"/>
+        </svg>
+        <div class="tag-pill">RAKAN DUTA GEMPUR · PILIH INTEGRITI</div>
+        <div class="hero-title-main">GEMPUR</div>
+        <div class="hero-title-sub">Pilih Integriti</div>
+        <p class="hero-desc">
+          Membina kesedaran, mencegah salah laku dan memupuk integriti demi keselamatan warga sekolah.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-play" href="#games">Pilih Game Sekarang</a>
-          <button class="btn" id="openBaseUrlBtn" type="button">Tetapan Link / Folder</button>
+          <a class="btn" href="#games">Pilih Game Sekarang ↓</a>
+          <a class="btn btn-yellow" href="#info">Apa Itu GEMPUR?</a>
         </div>
       </div>
 
-      <div class="hero-side">
-        <div class="alert-card">
-          <h3>GEMPUR ALERT &amp; RAKAN DUTA</h3>
-          <p>
-            Rakan Duta GEMPUR menyebarkan nilai integriti di sekolah. Jika nampak aktiviti mencurigakan,
-            maklumkan kepada guru atau pihak bertanggungjawab.
-          </p>
+      <div class="hero-right">
+        <div class="hero-right-top">GEMPUR . GEMPUR . GEMPUR</div>
+        <div class="silhouettes-wrap">
+          <!-- Siluet 4 Rakan Duta GEMPUR + bayangan belakang -->
+          <svg class="silhouettes-svg" viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg">
+            <!-- Bayangan putih/bercorak belakang -->
+            <g fill="rgba(255,255,255,0.28)">
+              <circle cx="72" cy="70" r="22"/><path d="M36 230 L42 122 C44 102 60 95 72 95 C86 95 102 103 104 122 L110 230 Z"/>
+              <circle cx="164" cy="54" r="23"/><path d="M126 230 L132 106 C135 84 150 79 164 79 C178 79 194 86 196 106 L202 230 Z"/>
+              <circle cx="256" cy="58" r="22"/><path d="M220 230 L226 112 C228 92 243 84 256 84 C270 84 285 92 287 112 L292 230 Z"/>
+              <circle cx="348" cy="68" r="22"/><path d="M312 230 L318 118 C320 98 335 92 348 92 C362 92 377 98 379 118 L386 230 Z"/>
+            </g>
+            <!-- Siluet utama Rakan Duta -->
+            <g fill="#070709">
+              <circle cx="88" cy="74" r="23"/><path d="M48 230 L56 124 C58 104 72 99 88 99 C104 99 118 106 121 124 L128 230 Z"/>
+              <circle cx="182" cy="58" r="24"/><path d="M140 230 L147 108 C150 86 166 83 182 83 C198 83 214 88 217 108 L224 230 Z"/>
+              <circle cx="274" cy="62" r="23"/><path d="M235 230 L242 114 C245 94 258 87 274 87 C290 87 303 94 306 114 L313 230 Z"/>
+              <circle cx="362" cy="72" r="23"/><path d="M322 230 L330 120 C333 102 346 97 362 97 C378 97 391 102 394 120 L402 230 Z"/>
+            </g>
+          </svg>
         </div>
-        <div class="t3-grid">
-          <div class="t3-box"><strong>TELITI</strong><span>Semak fakta</span></div>
-          <div class="t3-box"><strong>TOLAK</strong><span>Salah laku</span></div>
-          <div class="t3-box"><strong>TINDAKI</strong><span>Lapor segera</span></div>
+        <div class="hero-right-caption">
+          Jadilah murid yang berani melakukan perkara yang benar. Keselamatan sekolah bermula daripada sikap anda.
         </div>
       </div>
     </header>
 
-    <!-- INFO / WELCOME -->
+    <!-- WELCOME BOARD / INFO GEMPUR -->
     <section class="sec" id="info">
-      <div class="sec-head">
-        <div>
+      <div class="sec-band">
+        <div class="sec-head">
           <h2>Apa Itu <span>GEMPUR</span>?</h2>
-          <div class="sec-sub">Kesedaran jenayah, integriti dan tanggungjawab warga sekolah</div>
+          <div class="sec-sub">Gerakan Membina Pelajar Unggul dan Responsif</div>
         </div>
-      </div>
 
-      <div class="grid-2">
-        <article class="card">
-          <h3>Tentang Inisiatif</h3>
-          <p>
-            GEMPUR (Gerakan Membina Pelajar Unggul dan Responsif) dibangunkan untuk meningkatkan pengetahuan
-            serta kepekaan murid terhadap isu keselamatan dan salah laku jenayah di persekitaran sekolah.
-          </p>
-        </article>
-        <article class="card">
-          <h3>Objektif Utama</h3>
-          <p>
-            Membentuk murid yang berintegriti, berani menolak salah laku, dan bertindak wajar apabila
-            berhadapan dengan situasi mencurigakan.
-          </p>
-        </article>
-      </div>
+        <div class="grid-2">
+          <article class="info-card">
+            <h3>Tentang GEMPUR</h3>
+            <p>
+              GEMPUR (Gerakan Membina Pelajar Unggul dan Responsif) merupakan satu inisiatif pendidikan dan kesedaran
+              yang dibangunkan bagi meningkatkan pengetahuan serta kepekaan murid terhadap isu salah laku jenayah
+              dalam persekitaran sekolah, khususnya perbuatan mencuri, merompak, memecah masuk dan menceroboh kawasan
+              larangan. Inisiatif ini menekankan kepentingan memahami bentuk salah laku, mengenal pasti risiko serta
+              mengamalkan tindakan pencegahan bagi memastikan keselamatan warga sekolah dan harta benda sentiasa terpelihara.
+            </p>
+          </article>
+          <article class="info-card">
+            <h3>Matlamat Utama</h3>
+            <p>
+              Membentuk murid yang mempunyai kesedaran terhadap kesan salah laku jenayah, berintegriti dalam setiap
+              tindakan, menghormati hak serta harta benda orang lain dan bertanggungjawab melaporkan sebarang aktiviti
+              mencurigakan kepada pihak yang sewajarnya.
+            </p>
+          </article>
+        </div>
 
-      <div class="grid-4" style="margin-top:0.85rem;">
-        <div class="val-card"><h3>JUJUR</h3><p>Bercakap benar &amp; tidak mengambil hak orang lain.</p></div>
-        <div class="val-card"><h3>AMANAH</h3><p>Menjaga kepercayaan &amp; harta benda sekolah.</p></div>
-        <div class="val-card"><h3>BERTANGGUNGJAWAB</h3><p>Mematuhi peraturan &amp; sedia menerima akibat.</p></div>
-        <div class="val-card"><h3>PRIHATIN</h3><p>Peka keselamatan &amp; tidak berdiam diri.</p></div>
-      </div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.7rem;color:var(--yellow);margin:1.15rem 0 0.65rem;letter-spacing:0.04em;">
+          Empat Fokus Kesedaran GEMPUR
+        </h3>
+        <div class="grid-4">
+          <div class="focus-card">
+            <h3>MENCURI</h3>
+            <p>Mengambil hak milik orang lain tanpa kebenaran.</p>
+          </div>
+          <div class="focus-card">
+            <h3>MEROMPAK</h3>
+            <p>Mengambil harta orang lain melalui kekerasan atau ugutan.</p>
+          </div>
+          <div class="focus-card">
+            <h3>MEMECAH MASUK</h3>
+            <p>Memasuki sesuatu tempat secara tidak sah dengan memecahkan atau merosakkan halangan.</p>
+          </div>
+          <div class="focus-card">
+            <h3>MENCEROBOH</h3>
+            <p>Memasuki kawasan larangan tanpa kebenaran.</p>
+          </div>
+        </div>
 
-      <div class="grid-4" style="margin-top:0.85rem;">
-        <article class="card"><h3>Mencuri</h3><p>Mengambil barang orang lain secara senyap tanpa kebenaran.</p></article>
-        <article class="card"><h3>Merompak</h3><p>Mengambil harta secara paksa, ugutan atau kekerasan.</p></article>
-        <article class="card"><h3>Memecah Masuk</h3><p>Memasuki ruang berkunci dengan merosakkan kunci/halangan.</p></article>
-        <article class="card"><h3>Menceroboh</h3><p>Masuk ke kawasan larangan walaupun pintu tidak berkunci.</p></article>
+        <div class="slogan-bar">
+          “Kenali salah laku, fahami akibatnya dan pilih tindakan yang berintegriti. Keselamatan sekolah ialah tanggungjawab bersama.”
+        </div>
       </div>
     </section>
 
     <!-- GAME ZONE -->
     <section class="sec" id="games">
-      <div class="sec-head">
-        <div>
+      <div class="sec-band yellow">
+        <div class="sec-head">
           <h2>Game <span>Zone</span></h2>
-          <div class="sec-sub">Main terus di PC atau imbas QR untuk buka di telefon / tablet</div>
+          <div class="sec-sub">Pilih untuk main terus di PC atau imbas QR untuk telefon / tablet</div>
         </div>
-      </div>
 
-      <div class="game-grid">
-        <article class="g-card">
-          <div class="g-top"><span class="g-badge">GAME 01</span><span style="color:var(--muted);font-size:0.8rem;">Duel &amp; Kuiz</span></div>
-          <h3>SHINOBI DUEL</h3>
-          <p class="g-desc">Cabaran duel pantas untuk menguji refleks, strategi dan pengetahuan integriti.</p>
-          <div class="g-meta"><strong>PC:</strong> WASD / Arrows + butang aksi · <strong>Fon/Tablet:</strong> Sentuh</div>
-          <div class="g-actions">
-            <button class="btn btn-play" data-play="duel" type="button">Main di PC</button>
-            <button class="btn" data-qr="duel" type="button">QR Fon / Tablet</button>
-            <a class="btn" data-ext="duel" href="./duel/index.html" target="_blank" rel="noopener">Tab Baru</a>
-          </div>
-        </article>
+        <div class="game-grid">
+          <article class="g-card">
+            <div class="g-top"><span class="g-badge">GAME 01</span><span style="color:var(--muted);font-size:0.8rem;">Duel &amp; Kuiz</span></div>
+            <h3>SHINOBI DUEL</h3>
+            <p class="g-desc">Cabaran duel pantas untuk menguji refleks, strategi dan pengetahuan integriti.</p>
+            <div class="g-meta"><strong>PC:</strong> WASD / Arrows + butang aksi · <strong>Fon/Tablet:</strong> Sentuh</div>
+            <div class="g-actions">
+              <button class="btn btn-yellow" data-play="duel" type="button">Main di PC</button>
+              <button class="btn btn-ghost-dark" data-qr="duel" type="button">QR Fon / Tablet</button>
+              <a class="btn btn-ghost-dark" href="https://gempurpilihidentiti.github.io/gempur-game/" target="_blank" rel="noopener">Tab Baru</a>
+            </div>
+          </article>
 
-        <article class="g-card">
-          <div class="g-top"><span class="g-badge">GAME 02</span><span style="color:var(--muted);font-size:0.8rem;">Platformer</span></div>
-          <h3>GEMPUR SUMMIT</h3>
-          <p class="g-desc">Mendaki menuju puncak sambil melepasi halangan dan soalan kesedaran.</p>
-          <div class="g-meta"><strong>PC:</strong> A/D atau ←/→ + Space/W · <strong>Fon/Tablet:</strong> Sentuh</div>
-          <div class="g-actions">
-            <button class="btn btn-play" data-play="summit" type="button">Main di PC</button>
-            <button class="btn" data-qr="summit" type="button">QR Fon / Tablet</button>
-            <a class="btn" data-ext="summit" href="./summit/index.html" target="_blank" rel="noopener">Tab Baru</a>
-          </div>
-        </article>
+          <article class="g-card">
+            <div class="g-top"><span class="g-badge">GAME 02</span><span style="color:var(--muted);font-size:0.8rem;">Platformer</span></div>
+            <h3>GEMPUR SUMMIT</h3>
+            <p class="g-desc">Mendaki menuju puncak sambil melepasi halangan dan soalan kesedaran.</p>
+            <div class="g-meta"><strong>PC:</strong> A/D atau ←/→ + Space/W · <strong>Fon/Tablet:</strong> Sentuh</div>
+            <div class="g-actions">
+              <button class="btn btn-yellow" data-play="summit" type="button">Main di PC</button>
+              <button class="btn btn-ghost-dark" data-qr="summit" type="button">QR Fon / Tablet</button>
+              <a class="btn btn-ghost-dark" href="https://gempurpilihidentiti.github.io/gempur-summit/" target="_blank" rel="noopener">Tab Baru</a>
+            </div>
+          </article>
 
-        <article class="g-card">
-          <div class="g-top"><span class="g-badge">GAME 03</span><span style="color:var(--muted);font-size:0.8rem;">Retro Nokia</span></div>
-          <h3>GEMPUR SNAKE</h3>
-          <p class="g-desc">Ular klasik gaya Nokia dengan orb kecil, Bintang Besar (★) dan kuiz tanpa had.</p>
-          <div class="g-meta"><strong>PC:</strong> WASD / Arrows · <strong>Fon/Tablet:</strong> Swipe / D-Pad</div>
-          <div class="g-actions">
-            <button class="btn btn-play" data-play="snake" type="button">Main di PC</button>
-            <button class="btn" data-qr="snake" type="button">QR Fon / Tablet</button>
-            <a class="btn" data-ext="snake" href="./snake/index.html" target="_blank" rel="noopener">Tab Baru</a>
-          </div>
-        </article>
-      </div>
-
-      <div class="path-box">
-        <div>
-          Struktur fail yang dijangka: <code>./duel/index.html</code>, <code>./summit/index.html</code>, <code>./snake/index.html</code>
-          <span id="statusOrigin" style="margin-left:0.5rem;"></span>
+          <article class="g-card">
+            <div class="g-top"><span class="g-badge">GAME 03</span><span style="color:var(--muted);font-size:0.8rem;">Retro Nokia</span></div>
+            <h3>GEMPUR SNAKE</h3>
+            <p class="g-desc">Ular klasik gaya Nokia dengan orb kecil, Bintang Besar (★) dan kuiz tanpa had.</p>
+            <div class="g-meta"><strong>PC:</strong> WASD / Arrows · <strong>Fon/Tablet:</strong> Swipe / D-Pad</div>
+            <div class="g-actions">
+              <button class="btn btn-yellow" data-play="snake" type="button">Main di PC</button>
+              <button class="btn btn-ghost-dark" data-qr="snake" type="button">QR Fon / Tablet</button>
+              <a class="btn btn-ghost-dark" href="https://gempurpilihidentiti.github.io/gempur-snake/" target="_blank" rel="noopener">Tab Baru</a>
+            </div>
+          </article>
         </div>
-        <button class="btn" id="fixPathBtn" type="button">Ubah Laluan Game</button>
       </div>
     </section>
 
     <!-- KENALI KAMI -->
     <section class="sec" id="team">
-      <div class="sec-head">
-        <div>
+      <div class="sec-band">
+        <div class="sec-head">
           <h2>Kenali <span>Kami</span></h2>
           <div class="sec-sub">Pasukan di sebalik inisiatif GEMPUR</div>
         </div>
-      </div>
-      <div class="card">
         <div class="team-list">
           <span class="team-chip">Ellyana Anak Chonam</span>
           <span class="team-chip">Nik Nur Izzati Auni Binti Che Ibrahim</span>
@@ -395,21 +547,13 @@
     <div class="modal-bar">
       <strong id="playTitle" style="font-family:'Chakra Petch',sans-serif;color:var(--yellow);">GAME</strong>
       <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
-        <button class="btn" id="playQrBtn" type="button">QR Fon / Tablet</button>
-        <a class="btn" id="playExtBtn" href="#" target="_blank" rel="noopener">Buka Tab Baru</a>
-        <button class="btn" id="closePlayBtn" type="button">Tutup</button>
+        <button class="btn btn-ghost-dark" id="playQrBtn" type="button">QR Fon / Tablet</button>
+        <a class="btn btn-yellow" id="playExtBtn" href="#" target="_blank" rel="noopener">Buka Tab Baru</a>
+        <button class="btn btn-ghost-dark" id="closePlayBtn" type="button">Tutup</button>
       </div>
     </div>
     <div class="modal-body">
-      <iframe id="gameFrame" title="Permainan GEMPUR"></iframe>
-      <div class="err-box" id="errBox">
-        <h3>Game Gagal Dimuatkan</h3>
-        <p id="errMsg"></p>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;">
-          <a class="btn btn-play" id="errExtBtn" href="#" target="_blank" rel="noopener">Cuba Buka di Tab Baru</a>
-          <button class="btn" id="errFixBtn" type="button">Ubah Laluan Fail</button>
-        </div>
-      </div>
+      <iframe id="gameFrame" title="Permainan GEMPUR" allow="fullscreen"></iframe>
     </div>
   </div>
 
@@ -417,145 +561,95 @@
   <div class="modal" id="qrModal">
     <div class="qr-card">
       <h3 id="qrTitle">QR GAME</h3>
-      <p style="font-size:0.86rem;color:var(--muted);">Imbas menggunakan kamera telefon atau tablet untuk terus bermain.</p>
+      <p style="font-size:0.88rem;font-weight:600;">Imbas menggunakan kamera telefon atau tablet untuk terus bermain.</p>
       <div class="qr-frame" id="qrBox"></div>
       <div class="qr-url" id="qrUrlText"></div>
       <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;">
-        <button class="btn btn-play" id="copyQrBtn" type="button">Salin Pautan</button>
-        <button class="btn" id="closeQrBtn" type="button">Tutup</button>
+        <button class="btn" id="copyQrBtn" type="button">Salin Pautan</button>
+        <button class="btn btn-ghost-dark" id="closeQrBtn" type="button">Tutup</button>
       </div>
     </div>
   </div>
 
   <script>
-    const PATH_KEY = 'gempur_game_paths_v1';
-    const DEFAULT_PATHS = {
-      duel: './duel/index.html',
-      summit: './summit/index.html',
-      snake: './snake/index.html'
+    const GAMES = {
+      duel: {
+        name: 'SHINOBI DUEL',
+        url: 'https://gempurpilihidentiti.github.io/gempur-game/'
+      },
+      summit: {
+        name: 'GEMPUR SUMMIT',
+        url: 'https://gempurpilihidentiti.github.io/gempur-summit/'
+      },
+      snake: {
+        name: 'GEMPUR SNAKE',
+        url: 'https://gempurpilihidentiti.github.io/gempur-snake/'
+      }
     };
-    const GAME_NAMES = {
-      duel: 'SHINOBI DUEL',
-      summit: 'GEMPUR SUMMIT',
-      snake: 'GEMPUR SNAKE'
-    };
 
-    let paths = { ...DEFAULT_PATHS };
-    try {
-      const saved = JSON.parse(localStorage.getItem(PATH_KEY) || 'null');
-      if (saved && typeof saved === 'object') paths = { ...DEFAULT_PATHS, ...saved };
-    } catch (e) {}
-
-    function syncExternalLinks() {
-      document.querySelectorAll('[data-ext]').forEach(a => {
-        a.href = paths[a.dataset.ext] || DEFAULT_PATHS[a.dataset.ext];
-      });
-      const isFile = location.protocol === 'file:';
-      document.getElementById('statusOrigin').textContent = isFile
-        ? '· (Amaran: buka guna Live Server / GitHub Pages, bukan file://)'
-        : '· Link aktif';
-    }
-    syncExternalLinks();
-
-    function resolveUrl(relOrUrl) {
-      try { return new URL(relOrUrl, location.href).href; }
-      catch (e) { return relOrUrl; }
-    }
-
-    // Play modal with error diagnosis
     const playModal = document.getElementById('playModal');
     const gameFrame = document.getElementById('gameFrame');
-    const errBox = document.getElementById('errBox');
     let currentGame = 'snake';
-    let loadTimer = null;
 
     function openGame(key) {
+      const g = GAMES[key];
+      if (!g) return;
       currentGame = key;
-      const target = paths[key] || DEFAULT_PATHS[key];
-      const fullUrl = resolveUrl(target);
-
-      document.getElementById('playTitle').textContent = GAME_NAMES[key] || key.toUpperCase();
-      document.getElementById('playExtBtn').href = target;
-      document.getElementById('errExtBtn').href = target;
-      errBox.classList.remove('show');
+      document.getElementById('playTitle').textContent = g.name;
+      document.getElementById('playExtBtn').href = g.url;
+      gameFrame.src = g.url;
       playModal.classList.add('show');
-
-      if (location.protocol === 'file:') {
-        gameFrame.src = 'about:blank';
-        document.getElementById('errMsg').textContent =
-          'Pelayar menyekat iframe/pautan tertentu apabila fail dibuka terus sebagai file://. Jalankan melalui VS Code Live Server atau GitHub Pages.';
-        errBox.classList.add('show');
-        return;
-      }
-
-      gameFrame.src = target;
-      clearTimeout(loadTimer);
-      loadTimer = setTimeout(() => {
-        try {
-          const doc = gameFrame.contentDocument;
-          if (!doc || !doc.body || doc.body.innerHTML.trim() === '') {
-            throw new Error('empty');
-          }
-        } catch (e) {
-          document.getElementById('errMsg').textContent =
-            `Tidak dapat memuatkan ${target} (${fullUrl}). Pastikan nama folder/fail sepadan dan tidak ada typo huruf besar/kecil.`;
-          errBox.classList.add('show');
-        }
-      }, 1800);
     }
 
-    gameFrame.addEventListener('load', () => {
-      clearTimeout(loadTimer);
-      try {
-        const title = (gameFrame.contentDocument?.title || '').toLowerCase();
-        const text = (gameFrame.contentDocument?.body?.innerText || '').toLowerCase();
-        if (title.includes('404') || text.includes('not found')) {
-          document.getElementById('errMsg').textContent = `Fail 404: ${paths[currentGame]} tidak ditemui.`;
-          errBox.classList.add('show');
-        }
-      } catch (e) {}
+    document.querySelectorAll('[data-play]').forEach(b => {
+      b.onclick = () => openGame(b.dataset.play);
     });
-
-    document.querySelectorAll('[data-play]').forEach(b => b.onclick = () => openGame(b.dataset.play));
     document.getElementById('closePlayBtn').onclick = () => {
-      clearTimeout(loadTimer);
       playModal.classList.remove('show');
       gameFrame.src = 'about:blank';
     };
 
-    // QR generator (zero-dependency SVG matrix via QR-like fallback or external image API)
+    // QR Code generator dengan fallback automatik
     const qrModal = document.getElementById('qrModal');
     let activeQrUrl = '';
 
     function openQr(key) {
-      const target = paths[key] || DEFAULT_PATHS[key];
-      const fullUrl = resolveUrl(target);
-      activeQrUrl = fullUrl;
-
-      document.getElementById('qrTitle').textContent = `${GAME_NAMES[key]} · QR`;
-      document.getElementById('qrUrlText').textContent = fullUrl;
+      const g = GAMES[key];
+      if (!g) return;
+      activeQrUrl = g.url;
+      document.getElementById('qrTitle').textContent = `${g.name} · QR`;
+      document.getElementById('qrUrlText').textContent = g.url;
 
       const qrBox = document.getElementById('qrBox');
-      if (fullUrl.startsWith('http://') || fullUrl.startsWith('https://')) {
-        const img = document.createElement('img');
-        img.alt = 'QR Code';
-        img.width = 200;
-        img.height = 200;
-        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(fullUrl)}`;
-        img.onerror = () => {
-          qrBox.innerHTML = '<span style="color:#0b0d12;font-size:0.8rem;font-weight:700;">Tiada internet untuk jana QR. Salin pautan di bawah.</span>';
-        };
-        qrBox.innerHTML = '';
-        qrBox.appendChild(img);
-      } else {
-        qrBox.innerHTML = '<span style="color:#0b0d12;font-size:0.8rem;font-weight:700;">Publish ke GitHub Pages / HTTPS dahulu untuk QR fon.</span>';
-      }
+      qrBox.innerHTML = '';
+
+      const img = document.createElement('img');
+      img.alt = `QR Code ${g.name}`;
+      img.width = 200;
+      img.height = 200;
+      img.style.display = 'block';
+      img.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=0&data=${encodeURIComponent(g.url)}`;
+
+      let triedFallback = false;
+      img.onerror = () => {
+        if (!triedFallback) {
+          triedFallback = true;
+          img.src = `https://quickchart.io/qr?size=200&text=${encodeURIComponent(g.url)}`;
+        } else {
+          qrBox.innerHTML = '<span style="color:#0a0a0c;font-size:0.82rem;font-weight:700;">Semak sambungan internet untuk memaparkan QR.</span>';
+        }
+      };
+
+      qrBox.appendChild(img);
       qrModal.classList.add('show');
     }
 
-    document.querySelectorAll('[data-qr]').forEach(b => b.onclick = () => openQr(b.dataset.qr));
+    document.querySelectorAll('[data-qr]').forEach(b => {
+      b.onclick = () => openQr(b.dataset.qr);
+    });
     document.getElementById('playQrBtn').onclick = () => openQr(currentGame);
     document.getElementById('closeQrBtn').onclick = () => qrModal.classList.remove('show');
+
     document.getElementById('copyQrBtn').onclick = async () => {
       try {
         await navigator.clipboard.writeText(activeQrUrl);
@@ -563,26 +657,6 @@
         setTimeout(() => { document.getElementById('copyQrBtn').textContent = 'Salin Pautan'; }, 1400);
       } catch (e) {}
     };
-
-    function editPaths() {
-      const duel = prompt('Laluan SHINOBI DUEL:', paths.duel);
-      if (duel === null) return;
-      const summit = prompt('Laluan GEMPUR SUMMIT:', paths.summit);
-      if (summit === null) return;
-      const snake = prompt('Laluan GEMPUR SNAKE:', paths.snake);
-      if (snake === null) return;
-      paths = {
-        duel: duel.trim() || DEFAULT_PATHS.duel,
-        summit: summit.trim() || DEFAULT_PATHS.summit,
-        snake: snake.trim() || DEFAULT_PATHS.snake
-      };
-      localStorage.setItem(PATH_KEY, JSON.stringify(paths));
-      syncExternalLinks();
-      if (playModal.classList.contains('show')) openGame(currentGame);
-    }
-    document.getElementById('fixPathBtn').onclick = editPaths;
-    document.getElementById('errFixBtn').onclick = editPaths;
-    document.getElementById('openBaseUrlBtn').onclick = editPaths;
   </script>
 </body>
 </html>
