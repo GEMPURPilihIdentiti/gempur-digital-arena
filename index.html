@@ -10,7 +10,7 @@
   <style>
     :root {
       --yellow: #fde01e;
-      --yellow-deep: #f5c400;
+      --yellow-glow: rgba(253, 224, 30, 0.45);
       --black: #09090b;
       --card: #121217;
       --card-2: #1c1c24;
@@ -28,7 +28,7 @@
       background-color: var(--yellow);
       background-image:
         radial-gradient(rgba(9, 9, 11, 0.14) 1.2px, transparent 1.2px),
-        linear-gradient(180deg, #ffe92b 0%, #f5c400 44%, #111114 44.1%, #09090b 100%);
+        linear-gradient(180deg, #ffe92b 0%, #f5c400 42%, #111114 42.1%, #09090b 100%);
       background-size: 10px 10px, 100% 100%;
       -webkit-font-smoothing: antialiased;
     }
@@ -53,7 +53,7 @@
       display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
       background: rgba(9, 9, 11, 0.94); backdrop-filter: blur(12px);
       border: 2.5px solid var(--yellow); border-radius: 18px; padding: 0.65rem 1.05rem;
-      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45), 0 0 24px rgba(253, 224, 30, 0.18);
     }
     .brand { display: flex; align-items: center; gap: 0.65rem; }
     .shield-mini {
@@ -61,7 +61,7 @@
       background: var(--yellow); color: var(--black);
       display: grid; place-items: center;
       font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem;
-      box-shadow: 0 0 0 2px rgba(253, 224, 30, 0.3);
+      box-shadow: 0 0 16px var(--yellow-glow);
     }
     .brand-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.05em; color: var(--yellow); line-height: 1; }
     .brand-sub { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
@@ -71,9 +71,12 @@
       padding: 0.45rem 0.9rem; border-radius: 10px;
       border: 1.5px solid rgba(255,255,255,0.2);
       font-family: 'Chakra Petch', sans-serif; font-size: 0.78rem; font-weight: 700;
-      transition: 0.15s ease;
+      transition: all 0.2s ease;
     }
-    .nav-a:hover { background: var(--yellow); color: var(--black); border-color: var(--yellow); }
+    .nav-a:hover {
+      background: var(--yellow); color: var(--black); border-color: var(--yellow);
+      box-shadow: 0 0 18px var(--yellow-glow); transform: translateY(-1px);
+    }
 
     /* HERO POSTER */
     .hero-poster {
@@ -82,7 +85,7 @@
       border-radius: 28px;
       overflow: hidden;
       border: 4px solid var(--black);
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.46);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.5), 0 0 35px rgba(253, 224, 30, 0.22);
       display: grid;
       grid-template-columns: 1.18fr 0.82fr;
       background: var(--yellow);
@@ -92,7 +95,7 @@
       padding: 2.35rem 2rem 2.2rem;
       color: var(--black);
       background:
-        radial-gradient(circle at 12% 10%, rgba(255,255,255,0.45), transparent 45%),
+        radial-gradient(circle at 12% 10%, rgba(255,255,255,0.48), transparent 45%),
         radial-gradient(rgba(9, 9, 11, 0.15) 1.25px, transparent 1.25px);
       background-size: 100% 100%, 8px 8px;
       display: flex;
@@ -141,7 +144,7 @@
       font-weight: 600;
       color: #18181b;
       max-width: 48ch;
-      background: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.75);
       border-left: 6px solid var(--black);
       padding: 0.75rem 1rem;
       border-radius: 0 14px 14px 0;
@@ -211,10 +214,14 @@
       text-decoration: none;
       cursor: pointer;
       display: inline-flex; align-items: center; gap: 0.35rem;
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.28); }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.32), 0 0 18px rgba(253, 224, 30, 0.32);
+    }
     .btn-yellow { background: var(--yellow); color: var(--black); border-color: var(--black); }
+    .btn-yellow:hover { background: #fff04d; box-shadow: 0 8px 22px rgba(253, 224, 30, 0.45); }
     .btn-ghost-dark { background: #1e1e26; color: #fff; border-color: rgba(255,255,255,0.24); }
     .btn-ghost-dark:hover { border-color: var(--yellow); color: var(--yellow); }
 
@@ -226,7 +233,7 @@
       border: 3.5px solid var(--black);
       border-radius: 26px;
       padding: 1.6rem;
-      box-shadow: 0 22px 54px rgba(0,0,0,0.42);
+      box-shadow: 0 22px 54px rgba(0,0,0,0.48), 0 0 28px rgba(253, 224, 30, 0.08);
     }
     .sec-band.yellow {
       background: var(--yellow);
@@ -234,15 +241,16 @@
       background-image: radial-gradient(rgba(9, 9, 11, 0.12) 1.2px, transparent 1.2px);
       background-size: 9px 9px;
       border: 3.5px solid var(--black);
+      box-shadow: 0 22px 54px rgba(0,0,0,0.45), 0 0 36px rgba(253, 224, 30, 0.25);
     }
-    .sec-head { margin-bottom: 1.1rem; }
+    .sec-head { margin-bottom: 1.15rem; }
     .sec-head h2 {
       font-family: 'Bebas Neue', sans-serif;
       font-size: clamp(2.2rem, 4.4vw, 3.1rem);
       letter-spacing: 0.04em;
       line-height: 1;
     }
-    .sec-band .sec-head h2 span { color: var(--yellow); }
+    .sec-band .sec-head h2 span { color: var(--yellow); text-shadow: 0 0 18px rgba(253, 224, 30, 0.35); }
     .sec-band.yellow .sec-head h2 span { color: #fff; -webkit-text-stroke: 1.8px var(--black); text-shadow: 3px 3px 0 var(--black); }
     .sec-sub { font-size: 0.98rem; font-weight: 700; margin-top: 0.3rem; }
     .sec-band .sec-sub { color: var(--yellow); }
@@ -256,9 +264,15 @@
       border: 1.5px solid rgba(253, 224, 30, 0.36);
       border-radius: 18px;
       padding: 1.2rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .info-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--yellow);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.45), 0 0 22px rgba(253, 224, 30, 0.16);
     }
     .info-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.65rem; color: var(--yellow); letter-spacing: 0.04em; margin-bottom: 0.35rem; }
-    .info-card p { font-size: 0.93rem; color: #e4e4e7; }
+    .info-card p { font-size: 0.95rem; color: #e4e4e7; }
 
     .focus-card {
       background: var(--yellow);
@@ -266,10 +280,13 @@
       border-radius: 18px;
       padding: 1.1rem;
       border: 2.5px solid var(--black);
-      box-shadow: 4px 4px 0 rgba(255,255,255,0.12);
-      transition: transform 0.14s ease;
+      box-shadow: 5px 5px 0 rgba(255,255,255,0.12);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .focus-card:hover { transform: translateY(-3px); }
+    .focus-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 14px 28px rgba(253, 224, 30, 0.38);
+    }
     .focus-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.65rem; line-height: 1; letter-spacing: 0.04em; }
     .focus-card p { font-size: 0.89rem; font-weight: 600; margin-top: 0.3rem; }
 
@@ -284,65 +301,57 @@
       font-weight: 800;
       font-size: 0.98rem;
       text-align: center;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.28);
     }
 
-    /* BOOTH / BROSUR CTA */
-    .brochure-cta {
-      background: linear-gradient(135deg, #141419 0%, #1e1c12 100%);
-      border: 3px solid var(--yellow);
-      border-radius: 24px;
-      padding: 1.7rem;
-      display: grid;
-      grid-template-columns: 1.4fr auto;
-      gap: 1.2rem;
-      align-items: center;
-      box-shadow: 0 20px 48px rgba(0,0,0,0.45);
-    }
-    .brochure-cta h2 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2rem, 3.8vw, 2.75rem);
-      color: var(--yellow);
-      letter-spacing: 0.04em;
-      line-height: 1.02;
-    }
-    .brochure-cta p { color: #e4e4e7; font-size: 0.96rem; margin-top: 0.45rem; max-width: 64ch; }
-    .booth-badge {
-      background: var(--yellow);
-      color: var(--black);
-      border: 3px solid #fff;
-      border-radius: 18px;
-      padding: 1rem 1.35rem;
-      text-align: center;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.55rem;
-      line-height: 1.05;
-      letter-spacing: 0.04em;
-      box-shadow: 6px 6px 0 rgba(0,0,0,0.45);
-    }
-    .booth-badge span { display: block; font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 800; margin-top: 0.25rem; }
-
-    /* GAME ZONE */
-    .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.1rem; }
+    /* GAME ZONE WITH PREVIEW IMAGES */
+    .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.15rem; }
     .g-card {
       background: var(--black);
       color: #fff;
       border: 3.5px solid var(--black);
       border-radius: 24px;
-      padding: 1.35rem;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 0.78rem;
       box-shadow: var(--shadow-hard);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.2s ease, box-shadow 0.22s ease, border-color 0.2s ease;
     }
-    .g-card:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 rgba(9, 9, 11, 0.95); }
-    .g-top { display: flex; justify-content: space-between; align-items: center; }
+    .g-card:hover {
+      transform: translateY(-6px);
+      border-color: #fff;
+      box-shadow: 0 18px 38px rgba(0,0,0,0.55), 0 0 28px rgba(253, 224, 30, 0.35);
+    }
+    .g-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #1b1b24, #0d0d12);
+      overflow: hidden;
+      border-bottom: 3px solid var(--yellow);
+    }
+    .g-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .g-card:hover .g-thumb img { transform: scale(1.06); }
     .g-badge {
+      position: absolute; top: 0.7rem; left: 0.7rem;
       background: var(--yellow); color: var(--black);
       font-family: 'Chakra Petch', sans-serif; font-size: 0.74rem; font-weight: 700;
-      padding: 0.24rem 0.7rem; border-radius: 999px;
+      padding: 0.24rem 0.72rem; border-radius: 999px;
+      border: 2px solid var(--black);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
     }
-    .g-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2.35rem; color: var(--yellow); letter-spacing: 0.04em; line-height: 1; }
+    .g-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+      flex: 1;
+    }
+    .g-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2.3rem; color: var(--yellow); letter-spacing: 0.04em; line-height: 1; }
     .g-desc { font-size: 0.92rem; color: #e4e4e7; }
     .g-meta {
       background: rgba(255,255,255,0.07);
@@ -351,13 +360,50 @@
     }
     .g-actions { margin-top: auto; display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
+    /* BOOTH / BROSUR CTA WITH IMAGE */
+    .brochure-cta {
+      background: linear-gradient(135deg, #141419 0%, #221f10 100%);
+      border: 3px solid var(--yellow);
+      border-radius: 26px;
+      padding: 1.65rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 1.4rem;
+      align-items: center;
+      box-shadow: 0 22px 50px rgba(0,0,0,0.5), 0 0 32px rgba(253, 224, 30, 0.2);
+    }
+    .brochure-cta h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.1rem, 4vw, 2.85rem);
+      color: var(--yellow);
+      letter-spacing: 0.04em;
+      line-height: 1.02;
+    }
+    .brochure-cta p { color: #e4e4e7; font-size: 0.98rem; margin-top: 0.5rem; max-width: 58ch; }
+    .brochure-img-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid var(--yellow);
+      box-shadow: 0 16px 36px rgba(0,0,0,0.55), 0 0 26px rgba(253, 224, 30, 0.24);
+      background: #0d0d12;
+      aspect-ratio: 16 / 9;
+    }
+    .brochure-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform 0.3s ease;
+    }
+    .brochure-img-wrap:hover img { transform: scale(1.04); }
+
     /* TEAM */
     .team-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
     .team-chip {
       background: var(--yellow); color: var(--black);
       border: 2.5px solid var(--black); border-radius: 999px;
       padding: 0.48rem 1rem; font-size: 0.87rem; font-weight: 800;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
+    .team-chip:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(253, 224, 30, 0.35); }
 
     /* MODALS */
     .modal {
@@ -381,7 +427,7 @@
       background: var(--yellow); color: var(--black);
       border: 4px solid var(--black); border-radius: 24px; padding: 1.4rem;
       text-align: center; display: flex; flex-direction: column; gap: 0.75rem;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6), 0 0 36px rgba(253, 224, 30, 0.35);
     }
     .qr-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2.15rem; line-height: 1; }
     .qr-frame {
@@ -439,7 +485,6 @@
       </div>
 
       <div class="hero-right">
-        <!-- Jika anda simpan gambar poster sebagai gempur-poster.png, ia akan dipaparkan secara automatik -->
         <img class="poster-img" src="gempur-poster.png" alt="Poster GEMPUR Pilih Integriti" onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';" />
 
         <div class="hero-right-fallback" id="heroFallback" style="display:none;">
@@ -479,11 +524,9 @@
           <article class="info-card">
             <h3>Tentang GEMPUR</h3>
             <p>
-              GEMPUR (Gerakan Membina Pelajar Unggul dan Responsif) merupakan satu inisiatif pendidikan dan kesedaran
-              yang dibangunkan bagi meningkatkan pengetahuan serta kepekaan murid terhadap isu salah laku jenayah
-              dalam persekitaran sekolah, khususnya perbuatan mencuri, merompak, memecah masuk dan menceroboh kawasan
-              larangan. Inisiatif ini menekankan kepentingan memahami bentuk salah laku, mengenal pasti risiko serta
-              mengamalkan tindakan pencegahan bagi memastikan keselamatan warga sekolah dan harta benda sentiasa terpelihara.
+              GEMPUR merupakan inisiatif pendidikan dan kesedaran untuk meningkatkan kepekaan murid terhadap isu
+              mencuri, merompak, memecah masuk dan menceroboh kawasan larangan serta memupuk amalan pencegahan demi
+              keselamatan warga sekolah.
             </p>
           </article>
           <article class="info-card">
@@ -534,38 +577,53 @@
 
         <div class="game-grid">
           <article class="g-card">
-            <div class="g-top"><span class="g-badge">GAME 01</span><span style="color:var(--muted);font-size:0.8rem;">Duel &amp; Kuiz</span></div>
-            <h3>SHINOBI DUEL</h3>
-            <p class="g-desc">Cabaran duel pantas untuk menguji refleks, strategi dan pengetahuan integriti.</p>
-            <div class="g-meta"><strong>PC:</strong> WASD / Arrows + butang aksi · <strong>Fon/Tablet:</strong> Sentuh</div>
-            <div class="g-actions">
-              <button class="btn btn-yellow" data-play="duel" type="button">Main di PC</button>
-              <button class="btn btn-ghost-dark" data-qr="duel" type="button">QR Fon / Tablet</button>
-              <a class="btn btn-ghost-dark" href="https://gempurpilihidentiti.github.io/gempur-game/" target="_blank" rel="noopener">Tab Baru</a>
+            <div class="g-thumb">
+              <img src="shinobi-duel.jpg" alt="Preview SHINOBI DUEL" onerror="this.style.opacity='0.15';" />
+              <span class="g-badge">GAME 01 · DUEL &amp; KUIZ</span>
+            </div>
+            <div class="g-body">
+              <h3>SHINOBI DUEL</h3>
+              <p class="g-desc">Cabaran duel pantas untuk menguji refleks, strategi dan pengetahuan integriti.</p>
+              <div class="g-meta"><strong>PC:</strong> WASD / Arrows + butang aksi · <strong>Fon/Tablet:</strong> Sentuh</div>
+              <div class="g-actions">
+                <button class="btn btn-yellow" data-play="duel" type="button">Main di PC</button>
+                <button class="btn btn-ghost-dark" data-qr="duel" type="button">QR Fon / Tablet</button>
+                <a class="btn btn-ghost-dark" href="https://gempurpilihidentiti.github.io/gempur-game/" target="_blank" rel="noopener">Tab Baru</a>
+              </div>
             </div>
           </article>
 
           <article class="g-card">
-            <div class="g-top"><span class="g-badge">GAME 02</span><span style="color:var(--muted);font-size:0.8rem;">Platformer</span></div>
-            <h3>GEMPUR SUMMIT</h3>
-            <p class="g-desc">Mendaki menuju puncak sambil melepasi halangan dan soalan kesedaran.</p>
-            <div class="g-meta"><strong>PC:</strong> A/D atau ←/→ + Space/W · <strong>Fon/Tablet:</strong> Sentuh</div>
-            <div class="g-actions">
-              <button class="btn btn-yellow" data-play="summit" type="button">Main di PC</button>
-              <button class="btn btn-ghost-dark" data-qr="summit" type="button">QR Fon / Tablet</button>
-              <a class="btn btn-ghost-dark" href="https://gempurpilihidentiti.github.io/gempur-summit/" target="_blank" rel="noopener">Tab Baru</a>
+            <div class="g-thumb">
+              <img src="gempur-summit.jpg" alt="Preview GEMPUR SUMMIT" onerror="this.style.opacity='0.15';" />
+              <span class="g-badge">GAME 02 · PLATFORMER</span>
+            </div>
+            <div class="g-body">
+              <h3>GEMPUR SUMMIT</h3>
+              <p class="g-desc">Mendaki menuju puncak sambil melepasi halangan dan soalan kesedaran.</p>
+              <div class="g-meta"><strong>PC:</strong> A/D atau ←/→ + Space/W · <strong>Fon/Tablet:</strong> Sentuh</div>
+              <div class="g-actions">
+                <button class="btn btn-yellow" data-play="summit" type="button">Main di PC</button>
+                <button class="btn btn-ghost-dark" data-qr="summit" type="button">QR Fon / Tablet</button>
+                <a class="btn btn-ghost-dark" href="https://gempurpilihidentiti.github.io/gempur-summit/" target="_blank" rel="noopener">Tab Baru</a>
+              </div>
             </div>
           </article>
 
           <article class="g-card">
-            <div class="g-top"><span class="g-badge">GAME 03</span><span style="color:var(--muted);font-size:0.8rem;">Retro Nokia</span></div>
-            <h3>GEMPUR SNAKE</h3>
-            <p class="g-desc">Ular klasik gaya Nokia dengan orb kecil, Bintang Besar (★) dan kuiz tanpa had.</p>
-            <div class="g-meta"><strong>PC:</strong> WASD / Arrows · <strong>Fon/Tablet:</strong> Swipe / D-Pad</div>
-            <div class="g-actions">
-              <button class="btn btn-yellow" data-play="snake" type="button">Main di PC</button>
-              <button class="btn btn-ghost-dark" data-qr="snake" type="button">QR Fon / Tablet</button>
-              <a class="btn btn-ghost-dark" href="https://gempurpilihidentiti.github.io/gempur-snake/" target="_blank" rel="noopener">Tab Baru</a>
+            <div class="g-thumb">
+              <img src="gempur-snake.jpg" alt="Preview GEMPUR SNAKE" onerror="this.style.opacity='0.15';" />
+              <span class="g-badge">GAME 03 · RETRO NOKIA</span>
+            </div>
+            <div class="g-body">
+              <h3>GEMPUR SNAKE</h3>
+              <p class="g-desc">Ular klasik gaya Nokia dengan orb kecil, Bintang Besar (★) dan kuiz tanpa had.</p>
+              <div class="g-meta"><strong>PC:</strong> WASD / Arrows · <strong>Fon/Tablet:</strong> Swipe / D-Pad</div>
+              <div class="g-actions">
+                <button class="btn btn-yellow" data-play="snake" type="button">Main di PC</button>
+                <button class="btn btn-ghost-dark" data-qr="snake" type="button">QR Fon / Tablet</button>
+                <a class="btn btn-ghost-dark" href="https://gempurpilihidentiti.github.io/gempur-snake/" target="_blank" rel="noopener">Tab Baru</a>
+              </div>
             </div>
           </article>
         </div>
@@ -581,13 +639,12 @@
             Ingin mengetahui lebih lanjut tentang inisiatif GEMPUR, empat fokus salah laku serta langkah-langkah
             pencegahan yang boleh diamalkan?
           </p>
-          <p style="color:var(--yellow);font-weight:800;font-size:1.05rem;margin-top:0.65rem;">
+          <p style="color:var(--yellow);font-weight:800;font-size:1.1rem;margin-top:0.75rem;">
             Dapatkan brosur GEMPUR di booth pameran kami!
           </p>
         </div>
-        <div class="booth-badge">
-          BOOTH PAMERAN
-          <span>Brosur Fizikal GEMPUR</span>
+        <div class="brochure-img-wrap">
+          <img src="gempur-brochure.jpg" alt="Brosur GEMPUR di Booth Pameran" />
         </div>
       </div>
     </section>
