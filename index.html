@@ -6,18 +6,17 @@
   <title>GEMPUR: Pilih Integriti // Portal & Game Zone</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:wght@600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:wght@600;700&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --yellow: #fde01e;
       --yellow-deep: #f5c400;
-      --black: #0a0a0c;
-      --card: #121216;
-      --card-2: #1b1b22;
+      --black: #09090b;
+      --card: #121217;
+      --card-2: #1c1c24;
       --ink: #f8fafc;
       --muted: #d4d4d8;
-      --line: rgba(10, 10, 12, 0.22);
-      --danger: #ef4444;
+      --shadow-hard: 8px 8px 0 rgba(9, 9, 11, 0.92);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -28,9 +27,10 @@
       line-height: 1.5;
       background-color: var(--yellow);
       background-image:
-        radial-gradient(rgba(10, 10, 12, 0.14) 1.2px, transparent 1.2px),
-        linear-gradient(180deg, #ffe524 0%, #f5c400 52%, #111114 52.1%, #09090b 100%);
+        radial-gradient(rgba(9, 9, 11, 0.14) 1.2px, transparent 1.2px),
+        linear-gradient(180deg, #ffe92b 0%, #f5c400 44%, #111114 44.1%, #09090b 100%);
       background-size: 10px 10px, 100% 100%;
+      -webkit-font-smoothing: antialiased;
     }
 
     .hazard-strip {
@@ -45,52 +45,56 @@
       border-bottom: 2px solid var(--black);
     }
 
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 1rem 1rem 3.5rem; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 1rem 1rem 4rem; }
 
     /* NAV */
     .nav {
-      position: sticky; top: 0.65rem; z-index: 30;
+      position: sticky; top: 0.7rem; z-index: 30;
       display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
-      background: rgba(10, 10, 12, 0.94); backdrop-filter: blur(10px);
-      border: 2px solid var(--yellow); border-radius: 16px; padding: 0.62rem 1rem;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+      background: rgba(9, 9, 11, 0.94); backdrop-filter: blur(12px);
+      border: 2.5px solid var(--yellow); border-radius: 18px; padding: 0.65rem 1.05rem;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.42);
     }
     .brand { display: flex; align-items: center; gap: 0.65rem; }
     .shield-mini {
-      width: 38px; height: 38px; border-radius: 10px;
+      width: 40px; height: 40px; border-radius: 10px;
       background: var(--yellow); color: var(--black);
       display: grid; place-items: center;
-      font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem;
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem;
+      box-shadow: 0 0 0 2px rgba(253, 224, 30, 0.3);
     }
-    .brand-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.45rem; letter-spacing: 0.05em; color: var(--yellow); line-height: 1; }
+    .brand-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.05em; color: var(--yellow); line-height: 1; }
     .brand-sub { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
     .nav-links { display: flex; gap: 0.4rem; flex-wrap: wrap; }
     .nav-a {
       text-decoration: none; color: #fff;
-      padding: 0.42rem 0.85rem; border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.2);
+      padding: 0.45rem 0.9rem; border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.2);
       font-family: 'Chakra Petch', sans-serif; font-size: 0.78rem; font-weight: 700;
+      transition: 0.15s ease;
     }
     .nav-a:hover { background: var(--yellow); color: var(--black); border-color: var(--yellow); }
 
-    /* HERO POSTER (Gaya Screenshot Utama + Bayangan Rakan Duta) */
+    /* HERO POSTER */
     .hero-poster {
-      margin-top: 1rem;
+      margin-top: 1.15rem;
       position: relative;
-      border-radius: 26px;
+      border-radius: 28px;
       overflow: hidden;
       border: 4px solid var(--black);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.46);
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
+      grid-template-columns: 1.18fr 0.82fr;
       background: var(--yellow);
     }
     .hero-left {
       position: relative;
-      padding: 2.1rem 1.8rem 2rem;
+      padding: 2.35rem 2rem 2.2rem;
       color: var(--black);
-      background-image: radial-gradient(rgba(10, 10, 12, 0.16) 1.25px, transparent 1.25px);
-      background-size: 8px 8px;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255,255,255,0.45), transparent 45%),
+        radial-gradient(rgba(9, 9, 11, 0.15) 1.25px, transparent 1.25px);
+      background-size: 100% 100%, 8px 8px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -98,75 +102,82 @@
     }
     .shield-bg {
       position: absolute;
-      left: 50%; top: 50%;
+      left: 52%; top: 50%;
       transform: translate(-50%, -50%);
-      width: 310px; height: 340px;
-      opacity: 0.13;
+      width: 340px; height: 370px;
+      opacity: 0.12;
       pointer-events: none;
       z-index: -1;
     }
     .tag-pill {
       align-self: flex-start;
       background: var(--black); color: var(--yellow);
-      font-family: 'Chakra Petch', sans-serif; font-size: 0.74rem; font-weight: 700;
-      letter-spacing: 0.08em; padding: 0.28rem 0.8rem; border-radius: 999px;
-      margin-bottom: 0.7rem;
+      font-family: 'Chakra Petch', sans-serif; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.08em; padding: 0.3rem 0.85rem; border-radius: 999px;
+      margin-bottom: 0.75rem;
+      box-shadow: 3px 3px 0 rgba(0,0,0,0.22);
     }
     .hero-title-main {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(4.2rem, 9vw, 6.6rem);
+      font-size: clamp(4.5rem, 9.5vw, 7rem);
       line-height: 0.84;
       color: #ffffff;
       -webkit-text-stroke: 3.5px var(--black);
-      text-shadow: 5px 5px 0 var(--black);
+      text-shadow: 6px 6px 0 var(--black);
       letter-spacing: 0.03em;
     }
     .hero-title-sub {
       font-family: 'Outfit', sans-serif;
-      font-weight: 800;
-      font-size: clamp(1.9rem, 4.2vw, 3rem);
-      line-height: 1.05;
+      font-weight: 900;
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      line-height: 1.04;
       color: var(--black);
-      margin-top: -0.25rem;
-      margin-bottom: 0.75rem;
+      margin-top: -0.2rem;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.02em;
     }
     .hero-desc {
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 600;
       color: #18181b;
       max-width: 48ch;
-      background: rgba(255, 255, 255, 0.55);
-      border-left: 5px solid var(--black);
-      padding: 0.65rem 0.85rem;
-      border-radius: 0 12px 12px 0;
+      background: rgba(255, 255, 255, 0.7);
+      border-left: 6px solid var(--black);
+      padding: 0.75rem 1rem;
+      border-radius: 0 14px 14px 0;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
     }
-    .hero-cta { margin-top: 1.2rem; display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .hero-cta { margin-top: 1.35rem; display: flex; gap: 0.65rem; flex-wrap: wrap; }
 
-    /* HERO RIGHT: HAZARD TAPE + SILUET RAKAN DUTA GEMPUR */
+    /* HERO RIGHT: POSTER IMAGE + FALLBACK SILUET */
     .hero-right {
       position: relative;
-      min-height: 360px;
-      background:
-        repeating-linear-gradient(
-          -18deg,
-          #fde01e 0px, #fde01e 34px,
-          #0c0c0f 34px, #0c0c0f 62px
-        );
+      min-height: 410px;
+      background: repeating-linear-gradient(
+        -18deg,
+        #fde01e 0px, #fde01e 34px,
+        #0c0c0f 34px, #0c0c0f 62px
+      );
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
       border-left: 4px solid var(--black);
     }
-    .hero-right::before {
-      content: "";
+    .poster-img {
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.12) 48%, rgba(0,0,0,0.92) 100%);
-      pointer-events: none;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 1;
+    }
+    .hero-right-fallback {
+      position: relative; z-index: 1;
+      flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+      background: linear-gradient(180deg, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.12) 48%, rgba(0,0,0,0.94) 100%);
     }
     .hero-right-top {
-      position: relative; z-index: 2;
-      padding: 0.9rem 1rem 0;
+      padding: 1rem 1rem 0;
       text-align: center;
       font-family: 'Chakra Petch', sans-serif;
       font-size: 0.78rem;
@@ -174,143 +185,178 @@
       color: #f4f4f5;
       font-weight: 700;
     }
-    .silhouettes-wrap {
-      position: relative; z-index: 2;
-      width: 100%;
-      margin-top: auto;
-      padding: 0 0.75rem;
-    }
-    .silhouettes-svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 -6px 18px rgba(0,0,0,0.6)); }
+    .silhouettes-wrap { width: 100%; margin-top: auto; padding: 0 0.75rem; }
+    .silhouettes-svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 -6px 18px rgba(0,0,0,0.65)); }
     .hero-right-caption {
       position: relative; z-index: 2;
-      background: var(--black);
+      background: rgba(9, 9, 11, 0.94);
       color: #fff;
       text-align: center;
-      padding: 0.65rem 1rem;
-      font-size: 0.82rem;
+      padding: 0.72rem 1rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      border-top: 2px solid var(--yellow);
+      border-top: 3px solid var(--yellow);
     }
 
     /* BUTTONS */
     .btn {
-      border: 2px solid var(--black);
+      border: 2.5px solid var(--black);
       background: var(--black);
       color: var(--yellow);
       border-radius: 12px;
-      padding: 0.66rem 1.05rem;
+      padding: 0.7rem 1.15rem;
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       display: inline-flex; align-items: center; gap: 0.35rem;
-      transition: transform 0.12s ease;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
-    .btn:hover { transform: translateY(-2px); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.28); }
     .btn-yellow { background: var(--yellow); color: var(--black); border-color: var(--black); }
-    .btn-ghost-dark { background: #1e1e26; color: #fff; border-color: rgba(255,255,255,0.22); }
+    .btn-ghost-dark { background: #1e1e26; color: #fff; border-color: rgba(255,255,255,0.24); }
     .btn-ghost-dark:hover { border-color: var(--yellow); color: var(--yellow); }
 
     /* SECTIONS */
-    section.sec { margin-top: 2.1rem; }
+    section.sec { margin-top: 2.2rem; }
     .sec-band {
       background: var(--black);
       color: var(--ink);
-      border: 3px solid var(--black);
-      border-radius: 24px;
-      padding: 1.4rem;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.38);
+      border: 3.5px solid var(--black);
+      border-radius: 26px;
+      padding: 1.6rem;
+      box-shadow: 0 22px 54px rgba(0,0,0,0.42);
     }
     .sec-band.yellow {
       background: var(--yellow);
       color: var(--black);
-      background-image: radial-gradient(rgba(10, 10, 12, 0.12) 1.2px, transparent 1.2px);
+      background-image: radial-gradient(rgba(9, 9, 11, 0.12) 1.2px, transparent 1.2px);
       background-size: 9px 9px;
-      border: 3px solid var(--black);
+      border: 3.5px solid var(--black);
     }
-    .sec-head { margin-bottom: 1rem; }
+    .sec-head { margin-bottom: 1.1rem; }
     .sec-head h2 {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2.1rem, 4.2vw, 3rem);
+      font-size: clamp(2.2rem, 4.4vw, 3.1rem);
       letter-spacing: 0.04em;
       line-height: 1;
     }
     .sec-band .sec-head h2 span { color: var(--yellow); }
-    .sec-band.yellow .sec-head h2 span { color: #fff; -webkit-text-stroke: 1.5px var(--black); }
-    .sec-sub { font-size: 0.96rem; font-weight: 700; margin-top: 0.25rem; }
+    .sec-band.yellow .sec-head h2 span { color: #fff; -webkit-text-stroke: 1.8px var(--black); text-shadow: 3px 3px 0 var(--black); }
+    .sec-sub { font-size: 0.98rem; font-weight: 700; margin-top: 0.3rem; }
     .sec-band .sec-sub { color: var(--yellow); }
     .sec-band.yellow .sec-sub { color: #18181b; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 0.9rem; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 0.95rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; }
 
     .info-card {
       background: rgba(255,255,255,0.06);
-      border: 1.5px solid rgba(253, 224, 30, 0.35);
+      border: 1.5px solid rgba(253, 224, 30, 0.36);
       border-radius: 18px;
-      padding: 1.15rem;
+      padding: 1.2rem;
     }
-    .info-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.55rem; color: var(--yellow); letter-spacing: 0.04em; margin-bottom: 0.35rem; }
-    .info-card p { font-size: 0.92rem; color: #e4e4e7; }
+    .info-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.65rem; color: var(--yellow); letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .info-card p { font-size: 0.93rem; color: #e4e4e7; }
 
     .focus-card {
       background: var(--yellow);
       color: var(--black);
-      border-radius: 16px;
-      padding: 1rem;
-      border: 2px solid var(--black);
+      border-radius: 18px;
+      padding: 1.1rem;
+      border: 2.5px solid var(--black);
+      box-shadow: 4px 4px 0 rgba(255,255,255,0.12);
+      transition: transform 0.14s ease;
     }
-    .focus-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.55rem; line-height: 1; letter-spacing: 0.04em; }
-    .focus-card p { font-size: 0.88rem; font-weight: 600; margin-top: 0.3rem; }
+    .focus-card:hover { transform: translateY(-3px); }
+    .focus-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.65rem; line-height: 1; letter-spacing: 0.04em; }
+    .focus-card p { font-size: 0.89rem; font-weight: 600; margin-top: 0.3rem; }
 
     .slogan-bar {
-      margin-top: 1rem;
+      margin-top: 1.1rem;
       background: #fff;
       color: var(--black);
       border: 3px solid var(--black);
-      border-left: 10px solid var(--yellow);
+      border-left: 12px solid var(--yellow);
       border-radius: 14px;
-      padding: 0.9rem 1.1rem;
+      padding: 1rem 1.2rem;
       font-weight: 800;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       text-align: center;
     }
 
+    /* BOOTH / BROSUR CTA */
+    .brochure-cta {
+      background: linear-gradient(135deg, #141419 0%, #1e1c12 100%);
+      border: 3px solid var(--yellow);
+      border-radius: 24px;
+      padding: 1.7rem;
+      display: grid;
+      grid-template-columns: 1.4fr auto;
+      gap: 1.2rem;
+      align-items: center;
+      box-shadow: 0 20px 48px rgba(0,0,0,0.45);
+    }
+    .brochure-cta h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      color: var(--yellow);
+      letter-spacing: 0.04em;
+      line-height: 1.02;
+    }
+    .brochure-cta p { color: #e4e4e7; font-size: 0.96rem; margin-top: 0.45rem; max-width: 64ch; }
+    .booth-badge {
+      background: var(--yellow);
+      color: var(--black);
+      border: 3px solid #fff;
+      border-radius: 18px;
+      padding: 1rem 1.35rem;
+      text-align: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.55rem;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      box-shadow: 6px 6px 0 rgba(0,0,0,0.45);
+    }
+    .booth-badge span { display: block; font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 800; margin-top: 0.25rem; }
+
     /* GAME ZONE */
-    .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 1rem; }
+    .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.1rem; }
     .g-card {
       background: var(--black);
       color: #fff;
-      border: 3px solid var(--black);
-      border-radius: 22px;
-      padding: 1.25rem;
+      border: 3.5px solid var(--black);
+      border-radius: 24px;
+      padding: 1.35rem;
       display: flex;
       flex-direction: column;
-      gap: 0.72rem;
-      box-shadow: 7px 7px 0 rgba(10, 10, 12, 0.25);
+      gap: 0.78rem;
+      box-shadow: var(--shadow-hard);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
+    .g-card:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 rgba(9, 9, 11, 0.95); }
     .g-top { display: flex; justify-content: space-between; align-items: center; }
     .g-badge {
       background: var(--yellow); color: var(--black);
-      font-family: 'Chakra Petch', sans-serif; font-size: 0.72rem; font-weight: 700;
-      padding: 0.22rem 0.65rem; border-radius: 999px;
+      font-family: 'Chakra Petch', sans-serif; font-size: 0.74rem; font-weight: 700;
+      padding: 0.24rem 0.7rem; border-radius: 999px;
     }
-    .g-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--yellow); letter-spacing: 0.04em; line-height: 1; }
-    .g-desc { font-size: 0.9rem; color: #e4e4e7; }
+    .g-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2.35rem; color: var(--yellow); letter-spacing: 0.04em; line-height: 1; }
+    .g-desc { font-size: 0.92rem; color: #e4e4e7; }
     .g-meta {
       background: rgba(255,255,255,0.07);
-      border-radius: 12px; padding: 0.62rem 0.75rem;
-      font-size: 0.82rem; color: var(--muted);
+      border-radius: 12px; padding: 0.65rem 0.8rem;
+      font-size: 0.83rem; color: var(--muted);
     }
     .g-actions { margin-top: auto; display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
     /* TEAM */
-    .team-list { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .team-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
     .team-chip {
       background: var(--yellow); color: var(--black);
-      border: 2px solid var(--black); border-radius: 999px;
-      padding: 0.45rem 0.95rem; font-size: 0.86rem; font-weight: 800;
+      border: 2.5px solid var(--black); border-radius: 999px;
+      padding: 0.48rem 1rem; font-size: 0.87rem; font-weight: 800;
     }
 
     /* MODALS */
@@ -337,19 +383,19 @@
       text-align: center; display: flex; flex-direction: column; gap: 0.75rem;
       box-shadow: 0 24px 60px rgba(0,0,0,0.6);
     }
-    .qr-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2.1rem; line-height: 1; }
+    .qr-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2.15rem; line-height: 1; }
     .qr-frame {
       background: #fff; padding: 0.85rem; border-radius: 18px; border: 3px solid var(--black);
       width: 232px; height: 232px; margin: 0 auto; display: grid; place-items: center;
     }
     .qr-url {
       font-size: 0.78rem; color: var(--black); word-break: break-all; font-weight: 700;
-      background: rgba(255,255,255,0.75); padding: 0.55rem; border-radius: 10px; border: 1.5px solid var(--black);
+      background: rgba(255,255,255,0.78); padding: 0.55rem; border-radius: 10px; border: 1.5px solid var(--black);
     }
 
     @media (max-width: 880px) {
-      .hero-poster { grid-template-columns: 1fr; }
-      .hero-right { border-left: 0; border-top: 4px solid var(--black); min-height: 300px; }
+      .hero-poster, .brochure-cta { grid-template-columns: 1fr; }
+      .hero-right { border-left: 0; border-top: 4px solid var(--black); min-height: 320px; }
     }
   </style>
 </head>
@@ -368,6 +414,7 @@
       <div class="nav-links">
         <a class="nav-a" href="#info">Apa Itu GEMPUR?</a>
         <a class="nav-a" href="#games">Game Zone</a>
+        <a class="nav-a" href="#brosur">Brosur</a>
         <a class="nav-a" href="#team">Kenali Kami</a>
       </div>
     </nav>
@@ -375,7 +422,7 @@
     <!-- HERO POSTER -->
     <header class="hero-poster">
       <div class="hero-left">
-        <svg class="shield-bg" viewBox="0 0 100 112" fill="none" stroke="#0a0a0c" stroke-width="5">
+        <svg class="shield-bg" viewBox="0 0 100 112" fill="none" stroke="#09090b" stroke-width="5">
           <path d="M50 4 L92 20 V54 C92 80 73 98 50 108 C27 98 8 80 8 54 V20 Z"/>
           <path d="M50 16 L80 28 V53 C80 72 66 86 50 95 C34 86 20 72 20 53 V28 Z"/>
         </svg>
@@ -387,38 +434,40 @@
         </p>
         <div class="hero-cta">
           <a class="btn" href="#games">Pilih Game Sekarang ↓</a>
-          <a class="btn btn-yellow" href="#info">Apa Itu GEMPUR?</a>
+          <a class="btn btn-yellow" href="#brosur">Dapatkan Brosur</a>
         </div>
       </div>
 
       <div class="hero-right">
-        <div class="hero-right-top">GEMPUR . GEMPUR . GEMPUR</div>
-        <div class="silhouettes-wrap">
-          <!-- Siluet 4 Rakan Duta GEMPUR + bayangan belakang -->
-          <svg class="silhouettes-svg" viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg">
-            <!-- Bayangan putih/bercorak belakang -->
-            <g fill="rgba(255,255,255,0.28)">
-              <circle cx="72" cy="70" r="22"/><path d="M36 230 L42 122 C44 102 60 95 72 95 C86 95 102 103 104 122 L110 230 Z"/>
-              <circle cx="164" cy="54" r="23"/><path d="M126 230 L132 106 C135 84 150 79 164 79 C178 79 194 86 196 106 L202 230 Z"/>
-              <circle cx="256" cy="58" r="22"/><path d="M220 230 L226 112 C228 92 243 84 256 84 C270 84 285 92 287 112 L292 230 Z"/>
-              <circle cx="348" cy="68" r="22"/><path d="M312 230 L318 118 C320 98 335 92 348 92 C362 92 377 98 379 118 L386 230 Z"/>
-            </g>
-            <!-- Siluet utama Rakan Duta -->
-            <g fill="#070709">
-              <circle cx="88" cy="74" r="23"/><path d="M48 230 L56 124 C58 104 72 99 88 99 C104 99 118 106 121 124 L128 230 Z"/>
-              <circle cx="182" cy="58" r="24"/><path d="M140 230 L147 108 C150 86 166 83 182 83 C198 83 214 88 217 108 L224 230 Z"/>
-              <circle cx="274" cy="62" r="23"/><path d="M235 230 L242 114 C245 94 258 87 274 87 C290 87 303 94 306 114 L313 230 Z"/>
-              <circle cx="362" cy="72" r="23"/><path d="M322 230 L330 120 C333 102 346 97 362 97 C378 97 391 102 394 120 L402 230 Z"/>
-            </g>
-          </svg>
-        </div>
-        <div class="hero-right-caption">
-          Jadilah murid yang berani melakukan perkara yang benar. Keselamatan sekolah bermula daripada sikap anda.
+        <!-- Jika anda simpan gambar poster sebagai gempur-poster.png, ia akan dipaparkan secara automatik -->
+        <img class="poster-img" src="gempur-poster.png" alt="Poster GEMPUR Pilih Integriti" onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';" />
+
+        <div class="hero-right-fallback" id="heroFallback" style="display:none;">
+          <div class="hero-right-top">GEMPUR . GEMPUR . GEMPUR</div>
+          <div class="silhouettes-wrap">
+            <svg class="silhouettes-svg" viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg">
+              <g fill="rgba(255,255,255,0.28)">
+                <circle cx="72" cy="70" r="22"/><path d="M36 230 L42 122 C44 102 60 95 72 95 C86 95 102 103 104 122 L110 230 Z"/>
+                <circle cx="164" cy="54" r="23"/><path d="M126 230 L132 106 C135 84 150 79 164 79 C178 79 194 86 196 106 L202 230 Z"/>
+                <circle cx="256" cy="58" r="22"/><path d="M220 230 L226 112 C228 92 243 84 256 84 C270 84 285 92 287 112 L292 230 Z"/>
+                <circle cx="348" cy="68" r="22"/><path d="M312 230 L318 118 C320 98 335 92 348 92 C362 92 377 98 379 118 L386 230 Z"/>
+              </g>
+              <g fill="#070709">
+                <circle cx="88" cy="74" r="23"/><path d="M48 230 L56 124 C58 104 72 99 88 99 C104 99 118 106 121 124 L128 230 Z"/>
+                <circle cx="182" cy="58" r="24"/><path d="M140 230 L147 108 C150 86 166 83 182 83 C198 83 214 88 217 108 L224 230 Z"/>
+                <circle cx="274" cy="62" r="23"/><path d="M235 230 L242 114 C245 94 258 87 274 87 C290 87 303 94 306 114 L313 230 Z"/>
+                <circle cx="362" cy="72" r="23"/><path d="M322 230 L330 120 C333 102 346 97 362 97 C378 97 391 102 394 120 L402 230 Z"/>
+              </g>
+            </svg>
+          </div>
+          <div class="hero-right-caption">
+            Jadilah murid yang berani melakukan perkara yang benar. Keselamatan sekolah bermula daripada sikap anda.
+          </div>
         </div>
       </div>
     </header>
 
-    <!-- WELCOME BOARD / INFO GEMPUR -->
+    <!-- INFO GEMPUR -->
     <section class="sec" id="info">
       <div class="sec-band">
         <div class="sec-head">
@@ -447,7 +496,7 @@
           </article>
         </div>
 
-        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.7rem;color:var(--yellow);margin:1.15rem 0 0.65rem;letter-spacing:0.04em;">
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.75rem;color:var(--yellow);margin:1.25rem 0 0.7rem;letter-spacing:0.04em;">
           Empat Fokus Kesedaran GEMPUR
         </h3>
         <div class="grid-4">
@@ -519,6 +568,26 @@
               <a class="btn btn-ghost-dark" href="https://gempurpilihidentiti.github.io/gempur-snake/" target="_blank" rel="noopener">Tab Baru</a>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- KETAHUI LEBIH LANJUT / BROSUR -->
+    <section class="sec" id="brosur">
+      <div class="brochure-cta">
+        <div>
+          <h2>Ketahui Lebih Lanjut Tentang GEMPUR!</h2>
+          <p>
+            Ingin mengetahui lebih lanjut tentang inisiatif GEMPUR, empat fokus salah laku serta langkah-langkah
+            pencegahan yang boleh diamalkan?
+          </p>
+          <p style="color:var(--yellow);font-weight:800;font-size:1.05rem;margin-top:0.65rem;">
+            Dapatkan brosur GEMPUR di booth pameran kami!
+          </p>
+        </div>
+        <div class="booth-badge">
+          BOOTH PAMERAN
+          <span>Brosur Fizikal GEMPUR</span>
         </div>
       </div>
     </section>
@@ -609,7 +678,6 @@
       gameFrame.src = 'about:blank';
     };
 
-    // QR Code generator dengan fallback automatik
     const qrModal = document.getElementById('qrModal');
     let activeQrUrl = '';
 
@@ -636,7 +704,7 @@
           triedFallback = true;
           img.src = `https://quickchart.io/qr?size=200&text=${encodeURIComponent(g.url)}`;
         } else {
-          qrBox.innerHTML = '<span style="color:#0a0a0c;font-size:0.82rem;font-weight:700;">Semak sambungan internet untuk memaparkan QR.</span>';
+          qrBox.innerHTML = '<span style="color:#09090b;font-size:0.82rem;font-weight:700;">Semak sambungan internet untuk memaparkan QR.</span>';
         }
       };
 
